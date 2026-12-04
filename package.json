@@ -4,6 +4,7 @@
   "private": true,
   "description": "Laboratório virtual de Física III: simuladores interativos para estudo e uso em sala de aula.",
   "scripts": {
+    "dev": "python3 -m http.server 8000",
     "test": "node --test",
     "start": "python3 -m http.server 8000"
   },
