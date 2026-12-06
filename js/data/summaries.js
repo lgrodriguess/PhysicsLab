@@ -305,3 +305,37 @@ window.PhysicsLabSummaries = {
         ]
     }
 };
+
+// Teste rápido no fim de cada resumo (múltipla escolha, corrigido na hora)
+(() => {
+    const quizzes = {
+        electrostatics: [
+            { q: "Se a distância entre duas cargas dobrar, a força elétrica entre elas", options: ["dobra.", "cai pela metade.", "fica 4 vezes maior.", "fica 4 vezes menor.", "não muda."], correct: 3, explanation: "F = k·|q1·q2| / d². Com d dobrado, d² fica 4 vezes maior e a força, 4 vezes menor." },
+            { q: "As linhas de campo elétrico", options: ["saem das cargas negativas e chegam às positivas.", "saem das cargas positivas e chegam às negativas.", "são círculos fechados em volta das cargas.", "podem se cruzar.", "só existem dentro de condutores."], correct: 1, explanation: "Por convenção, as linhas saem das positivas e chegam às negativas. Elas nunca se cruzam, porque em cada ponto o campo tem uma só direção." },
+            { q: "Dentro de um condutor em equilíbrio eletrostático, o campo elétrico é", options: ["nulo.", "máximo.", "igual ao da superfície.", "sempre apontado para o centro.", "igual ao campo da Terra."], correct: 0, explanation: "As cargas livres se reorganizam na superfície até o campo interno ser zero; é a blindagem eletrostática (gaiola de Faraday)." }
+        ],
+        capacitors: [
+            { q: "Dobrando a distância entre as placas de um capacitor plano (mesma área, no vácuo), a capacitância", options: ["dobra.", "cai pela metade.", "fica 4 vezes maior.", "não muda.", "fica 4 vezes menor."], correct: 1, explanation: "C = ε0·A / d: C é inversamente proporcional a d." },
+            { q: "Ao preencher o espaço entre as placas com um dielétrico de constante κ = 3, a capacitância", options: ["cai para um terço.", "não muda.", "triplica.", "fica 9 vezes maior.", "zera."], correct: 2, explanation: "O dielétrico multiplica a capacitância por κ: C' = κ·C = 3C." },
+            { q: "Dois capacitores iguais, de capacitância C, ligados em série, equivalem a", options: ["2C", "C", "C/2", "C²", "4C"], correct: 2, explanation: "Em série, 1/Ceq = 1/C + 1/C = 2/C, então Ceq = C/2. (Em paralelo seria 2C.)" }
+        ],
+        circuits: [
+            { q: "Numa casa, as lâmpadas estão em paralelo. Se uma queimar, as outras", options: ["apagam todas.", "continuam acesas, com o mesmo brilho.", "brilham mais forte.", "brilham mais fraco.", "piscam."], correct: 1, explanation: "Em paralelo cada lâmpada fica ligada direto à rede, com a mesma tensão. Uma queimada não interrompe as outras." },
+            { q: "Um resistor de 10 Ω é percorrido por uma corrente de 2 A. A potência dissipada é", options: ["5 W", "12 W", "20 W", "40 W", "200 W"], correct: 3, explanation: "P = R·i² = 10 × 2² = 40 W." },
+            { q: "Em uma associação de resistores em série, é igual para todos os resistores", options: ["a tensão.", "a potência.", "a corrente.", "a resistência.", "a energia dissipada."], correct: 2, explanation: "Em série só existe um caminho: a mesma corrente passa por todos. A tensão se divide entre eles." }
+        ],
+        magnetism: [
+            { q: "Uma carga se move paralelamente às linhas de um campo magnético uniforme. A força magnética sobre ela", options: ["é máxima.", "é nula.", "aponta no sentido do campo.", "aponta contra o movimento.", "depende só da massa."], correct: 1, explanation: "F = |q|·v·B·sen θ e, com θ = 0°, sen θ = 0: não há força." },
+            { q: "A força magnética sobre uma carga em movimento", options: ["aumenta a velocidade da carga.", "diminui a velocidade da carga.", "muda só a direção do movimento, sem realizar trabalho.", "é sempre paralela à velocidade.", "transforma a carga em ímã."], correct: 2, explanation: "A força é sempre perpendicular à velocidade: muda a direção (movimento circular), mas não muda o módulo da velocidade nem a energia cinética." },
+            { q: "Se o campo magnético dobrar, o raio da trajetória circular de uma partícula", options: ["dobra.", "fica 4 vezes maior.", "cai pela metade.", "não muda.", "fica 4 vezes menor."], correct: 2, explanation: "r = m·v / (|q|·B): r é inversamente proporcional a B." }
+        ],
+        induction: [
+            { q: "Um ímã forte fica parado dentro de uma bobina. A corrente induzida na bobina é", options: ["muito grande.", "alternada.", "nula, porque o fluxo não varia.", "contínua e constante.", "igual à do ímã."], correct: 2, explanation: "Pela Lei de Faraday, só há FEM induzida quando o fluxo magnético varia. Ímã parado, fluxo constante: nada é induzido." },
+            { q: "A Lei de Lenz diz que a corrente induzida", options: ["tem sempre o sentido horário.", "cria um campo que se opõe à variação do fluxo que a produziu.", "reforça sempre o campo externo.", "não depende do fluxo.", "só aparece em fios de cobre."], correct: 1, explanation: "O campo da corrente induzida sempre se opõe à VARIAÇÃO do fluxo: contra o aumento, a favor quando o fluxo diminui." },
+            { q: "Por que um transformador não funciona com corrente contínua constante?", options: ["Porque a corrente contínua é fraca demais.", "Porque corrente constante produz fluxo constante, e sem variação de fluxo não há indução.", "Porque o núcleo de ferro derrete.", "Porque só funciona com pilhas.", "Funciona normalmente."], correct: 1, explanation: "O transformador depende da indução: o fluxo no núcleo precisa variar, o que só acontece com corrente variável (alternada)." }
+        ]
+    };
+    for (const [key, quiz] of Object.entries(quizzes)) {
+        if (window.PhysicsLabSummaries[key]) window.PhysicsLabSummaries[key].quiz = quiz;
+    }
+})();

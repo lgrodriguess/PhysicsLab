@@ -1,6 +1,6 @@
 # ⚡ PHYSICS LAB
 
-**Laboratório Interativo de Física III**: um laboratório virtual feito em HTML, CSS e JavaScript puro para explorar eletrostática, capacitores, circuitos elétricos e magnetismo com simulações, estudar indução eletromagnética pelos resumos, uma calculadora de fórmulas, exercícios gerados automaticamente e um referencial teórico.
+**Laboratório Interativo de Física III**: um laboratório virtual feito em HTML, CSS e JavaScript puro para explorar eletrostática, capacitores, circuitos elétricos e magnetismo com simulações, estudar indução eletromagnética pelos resumos, uma calculadora de fórmulas, exercícios gerados automaticamente, simulados no estilo ENEM, flashcards, apoio ao estudo e um referencial teórico.
 
 > Explore a Física. Entenda o universo.
 
@@ -27,7 +27,8 @@ Pensados para o professor usar em sala e para o aluno estudar sozinho.
 - **Modo projetor:** menu só com ícones, textos e figuras maiores e mais contraste (fica salvo no navegador)
 - **Tela cheia** com um clique
 - **Pausar e câmera lenta** (0,25×, 0,5×, 1×) na animação do magnetismo; a barra de espaço pausa e continua
-- **Funciona offline:** depois do primeiro acesso (por http/https), o site fica salvo no navegador
+- **Funciona offline e pode ser instalado:** depois do primeiro acesso (por http/https), o site fica salvo no navegador; no celular dá para "adicionar à tela inicial" como um app (manifest + ícones)
+- **Modo escuro** (segue o tema do aparelho na primeira visita) e botão **"Texto maior"**, ambos salvos no navegador
 
 ### ± Módulo 04: Eletrostática
 Duas cargas puntiformes sobre o eixo x, com carga (C) e distância (m) ajustáveis.
@@ -76,14 +77,36 @@ Escolha uma fórmula e calcule **qualquer variável** a partir das outras, com p
 - Dicas e resolução passo a passo
 - Correção com tolerância (±2% por padrão)
 - Estatísticas de desempenho: acertos, total, aproveitamento, sequência atual, melhor sequência e resultado por tema, salvas no navegador
+- **Montar simulado ou lista:** escolha os assuntos, a quantidade (5 a 20) e o tempo; no fim sai a nota e a correção de cada questão. A lista pode ser **impressa** (o gabarito sai numa página separada)
+
+### ✍ Simulados no estilo ENEM
+- Simulado 1 (movimento, forças e energia), Simulado 2 (calor, ondas e luz) e Simulado 3 (eletricidade, magnetismo e energia em casa), com 10 questões cada
+- Cronômetro (3 min por questão), nota no final, resolução comentada e melhor nota salva no navegador
+- As questões são **autorais**, no formato do ENEM; não são questões de provas anteriores. A página aponta para as provas e gabaritos oficiais do INEP
+
+### ❐ Flashcards
+- Cartões de pergunta e resposta de toda a física do ensino médio, mais as perguntas de revisão dos resumos de Física III
+- Filtro por área, "eu sabia" / "revisar de novo", opção de ver só o que falta revisar e atalhos de teclado
+
+### ✚ Apoio ao estudo
+- **Como resolver questões:** método em 6 passos e um exemplo resolvido
+- **Matemática básica:** notação científica, isolar variáveis, proporção, trigonometria, conversão de unidades e vetores, cada um com um teste rápido
+- **Gráficos:** treino de leitura de gráficos (inclinação e área) com 7 gráficos e perguntas
+- **Palavras que enganam:** glossário de termos com um sentido no dia a dia e outro na física
+- **Mapa dos assuntos:** mostra do que cada assunto depende e para quais ele é base
+
+### ☀ Física no dia a dia
+- Explicações curtas de fenômenos do cotidiano (céu azul, arco-íris, geladeira…) e experimentos caseiros com material, passo a passo e explicação
 
 ### ◫ Referencial teórico
 - **Resumos por matéria** (Eletrostática, Capacitores, Circuitos, Magnetismo e Indução), cada um com:
   mapa da matéria, ideias principais, formulário com símbolos e unidades, como resolver exercícios,
-  pegadinhas de prova e um checklist "Você sabe…?" com respostas escondidas
+  pegadinhas de prova, um checklist "Você sabe…?" com respostas escondidas e um **teste rápido** corrigido na hora
+- Botão **"Marcar como estudado"** e barra de progresso das matérias, salvos no navegador
 - Botões para abrir o simulador e os exercícios da matéria, e para **imprimir ou salvar em PDF** (sai só o resumo, sem menu)
 - **Fichas de consulta:** conceitos, equações e significado de cada variável, com busca por texto e filtro por área
 - Atalhos para o módulo de simulação correspondente
+- Tabelas de **constantes** (g, c, G, e, μ0, ε0…), **prefixos do SI** (giga a pico) e grandezas e unidades
 
 ---
 
@@ -138,6 +161,8 @@ PhysicsLab/
 ├── index.html              # Página única com todas as seções
 ├── package.json            # Comandos do projeto (npm test, npm start)
 ├── sw.js                   # Service worker (modo offline)
+├── manifest.webmanifest    # Dados para instalar o site como app
+├── icons/                  # Ícones do app (SVG e PNG)
 ├── ROADMAP.md              # Planejamento da iniciação científica
 ├── css/
 │   ├── base.css            # Variáveis de cor e medidas
@@ -150,6 +175,7 @@ PhysicsLab/
 │   ├── exercises.css       # Exercícios
 │   ├── electrostatics.css  # Eletrostática e capacitores
 │   ├── classroom.css       # Sala de aula, guia de estudo e modo projetor
+│   ├── study.css           # Simulados, folha de prova, flashcards e apoio ao estudo
 │   └── decorations.css     # Decorações de física
 ├── js/
 │   ├── main.js             # Inicialização
@@ -159,7 +185,9 @@ PhysicsLab/
 │   │   ├── formulas.js     # Fórmulas da calculadora (isoladas para cada variável)
 │   │   ├── summaries.js    # Resumos de estudo de cada matéria
 │   │   ├── guides.js       # Textos dos guias de estudo e cenários prontos
-│   │   └── exercise-bank.js # Banco de questões (numéricas e conceituais)
+│   │   ├── exercise-bank.js # Banco de questões (numéricas e conceituais)
+│   │   ├── enem.js         # Simulados no estilo ENEM (questões autorais)
+│   │   └── study.js        # Método, matemática, gráficos, glossário, dia a dia, mapa e flashcards
 │   ├── physics/
 │   │   ├── electrostatics.js # Cargas, campo e potencial
 │   │   ├── capacitors.js   # Capacitores e dielétricos
@@ -169,13 +197,16 @@ PhysicsLab/
 │       ├── calculator.js   # Calculadora de fórmulas
 │       ├── exercises.js    # Tela dos exercícios: sorteio, correção e estatísticas
 │       ├── theory.js       # Referencial teórico com busca
-│       ├── summaries.js    # Aba de resumos e versão para impressão
+│       ├── summaries.js    # Aba de resumos, "estudado", teste rápido e impressão
+│       ├── sheet.js        # Folha de prova (cronômetro, nota, correção, impressão) e teste rápido
+│       ├── study.js        # Simulados ENEM, flashcards, apoio ao estudo e física no dia a dia
 │       └── classroom.js    # Cenários prontos, guia de estudo e modo projetor
 ├── tests/
 │   ├── load.js             # Carrega os scripts do site dentro do Node
 │   ├── formulas.test.js    # Valores conhecidos e coerência de todas as fórmulas
 │   ├── guides.test.js      # Números dos cenários batem com a física
 │   ├── summaries.test.js   # Resumos completos e com fórmulas que existem
+│   ├── study.test.js       # Simulados ENEM, testes rápidos e conteúdos de apoio
 │   └── utils.test.js       # Formatação de números e constantes
 └── .github/workflows/
     └── tests.yml           # Roda os testes no GitHub a cada push
@@ -197,6 +228,7 @@ PhysicsLab/
   - `escapeHTML`
 - **Classes compartilhadas:** os simuladores de eletrostática e capacitores usam o mesmo layout (`sim-layout`, `sim-card`, `sim-input`, `sim-result`…).
 - **Conteúdo separado da lógica:** os textos dos guias ficam em `js/data/guides.js` e o `classroom.js` só monta a interface.
+- **Tema por variáveis CSS:** as cores ficam em variáveis (`--surface`, `--text`…) em `base.css`; o modo escuro só troca os valores (`:root[data-theme="dark"]`). A impressão continua clara.
 - **Padrão de arquivos:** `.editorconfig` e `.gitattributes` mantêm UTF-8, quebra de linha LF e indentação de 4 espaços.
 - **Persistência:** o histórico da calculadora (`physicslab.calc.history`) e as estatísticas dos exercícios (`physicslab.exercises.stats`) ficam salvos no `localStorage`.
 

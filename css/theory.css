@@ -12,7 +12,7 @@
 
 .exercise-topic,
 .theory-filter {
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--border);
     color: var(--text-secondary);
     border-radius: 999px;
@@ -24,7 +24,7 @@
 
 .exercise-topic:hover,
 .theory-filter:hover {
-    border-color: #93b7f5;
+    border-color: var(--border-strong);
     color: var(--primary);
 }
 

@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const { escapeHTML } = window.PhysicsUtils;
 
     const searchInput = document.getElementById("theory-search");
-    const filterButtons = document.querySelectorAll(".theory-filter");
+    const filterButtons = document.querySelectorAll("#theory .theory-filter");
     const emptyState = document.getElementById("theory-empty");
     const counter = document.getElementById("theory-count");
 

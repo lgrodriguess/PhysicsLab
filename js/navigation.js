@@ -11,6 +11,10 @@ document.addEventListener("DOMContentLoaded", () => {
         capacitors: "Capacitores",
         circuits: "Circuitos elétricos",
         magnetism: "Magnetismo",
+        enem: "Simulados ENEM",
+        flashcards: "Flashcards",
+        support: "Apoio ao estudo",
+        everyday: "Física no dia a dia",
         calculator: "Calculadora",
         exercises: "Exercícios",
         theory: "Referencial teórico"

@@ -6,7 +6,7 @@
 
 /* Fundo da área de conteúdo: pontinhos de "papel quadriculado" de laboratório */
 .page-container {
-    background-image: radial-gradient(circle, #d9e2ef 1px, transparent 1.3px);
+    background-image: radial-gradient(circle, var(--dots) 1px, transparent 1.3px);
     background-size: 22px 22px;
 }
 

@@ -1,7 +1,7 @@
 /* Página inicial */
 .welcome-section {
-    background: linear-gradient(110deg, #ffffff 40%, #eff6ff 100%);
-    border: 1px solid #e3ebf8;
+    background: linear-gradient(110deg, var(--surface) 40%, var(--primary-light) 100%);
+    border: 1px solid var(--border);
     border-radius: 15px;
     padding: 43px 48px;
     display: flex;
@@ -178,7 +178,7 @@
 }
 
 .module-card:hover {
-    border-color: #b9d1fa;
+    border-color: var(--border-strong);
     box-shadow: 0 10px 25px #1e293b0b;
     transform: translateY(-4px);
 }
@@ -195,8 +195,8 @@
 }
 
 .module-icon.blue {
-    background: #eff6ff;
-    color: #2563eb;
+    background: var(--primary-light);
+    color: var(--primary);
 }
 
 .module-icon.purple {
@@ -215,7 +215,7 @@
 }
 
 .module-icon.green {
-    background: #eafaf2;
+    background: var(--success-bg);
     color: var(--green);
 }
 
@@ -257,7 +257,7 @@
 }
 
 .info-card {
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 24px;
@@ -289,7 +289,7 @@
 }
 
 .secondary-button:hover {
-    background: #dbeafe;
+    background: var(--primary-light);
 }
 
 .page-heading {
@@ -309,7 +309,7 @@
 }
 
 .placeholder-panel {
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 13px;
     min-height: 340px;
@@ -352,6 +352,6 @@
     justify-content: space-between;
     color: var(--text-light);
     font-size: 9px;
-    background: white;
+    background: var(--surface);
 }
 

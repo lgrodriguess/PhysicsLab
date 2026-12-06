@@ -290,6 +290,40 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     setProjector(projectorPref.load() === true);
 
+    // Modo escuro e texto maior: botões liga/desliga salvos no navegador
+    // (o tema já foi aplicado por um script no <head>, antes de a página aparecer)
+    function toggleButton(id, isOn, apply) {
+        const button = document.getElementById(id);
+        if (!button) return;
+        const show = on => {
+            button.setAttribute("aria-pressed", String(on));
+            button.classList.toggle("active", on);
+        };
+        show(isOn());
+        button.addEventListener("click", () => {
+            apply(!isOn());
+            show(isOn());
+        });
+    }
+
+    const themePref = storage("physicslab.theme", null);
+    toggleButton("theme-toggle",
+        () => document.documentElement.dataset.theme === "dark",
+        on => {
+            if (on) document.documentElement.dataset.theme = "dark";
+            else delete document.documentElement.dataset.theme;
+            themePref.save(on ? "dark" : "light");
+        });
+
+    const textPref = storage("physicslab.largeText", false);
+    document.body.classList.toggle("large-text", textPref.load() === true);
+    toggleButton("text-toggle",
+        () => document.body.classList.contains("large-text"),
+        on => {
+            document.body.classList.toggle("large-text", on);
+            textPref.save(on);
+        });
+
     const canFullscreen = document.fullscreenEnabled && document.documentElement.requestFullscreen;
 
     if (fullscreenButton) {

@@ -2,11 +2,15 @@
 // Estratégia: tenta a rede primeiro (pega sempre a versão mais nova) e,
 // se estiver sem internet, usa a cópia salva. A fonte do Google fica em cache.
 // Ao mudar os arquivos do site, aumente CACHE_VERSION.
-const CACHE_VERSION = "physicslab-v12";
+const CACHE_VERSION = "physicslab-v14";
 
 const FILES = [
     "./",
     "./index.html",
+    "./manifest.webmanifest",
+    "./icons/icon.svg",
+    "./icons/icon-192.png",
+    "./icons/icon-512.png",
     "./css/base.css",
     "./css/layout.css",
     "./css/home.css",
@@ -18,6 +22,7 @@ const FILES = [
     "./css/exercises.css",
     "./css/electrostatics.css",
     "./css/classroom.css",
+    "./css/study.css",
     "./css/decorations.css",
     "./js/main.js",
     "./js/navigation.js",
@@ -26,12 +31,16 @@ const FILES = [
     "./js/data/formulas.js",
     "./js/data/summaries.js",
     "./js/data/exercise-bank.js",
+    "./js/data/enem.js",
+    "./js/data/study.js",
     "./js/physics/circuits.js",
     "./js/physics/magnetism.js",
     "./js/physics/electrostatics.js",
     "./js/physics/capacitors.js",
     "./js/features/theory.js",
     "./js/features/summaries.js",
+    "./js/features/sheet.js",
+    "./js/features/study.js",
     "./js/features/calculator.js",
     "./js/features/exercises.js",
     "./js/features/classroom.js"

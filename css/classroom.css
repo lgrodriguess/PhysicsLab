@@ -98,7 +98,7 @@
     gap: 8px;
     background: var(--primary-light);
     color: var(--primary-dark);
-    border: 1px solid #dbeafe;
+    border: 1px solid var(--border-strong);
     border-radius: 999px;
     padding: 7px 14px 7px 7px;
     font-size: 12px;
@@ -123,7 +123,7 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: white;
+    background: var(--surface);
     color: var(--primary);
     font-size: 11px;
     font-weight: 800;
@@ -133,7 +133,7 @@
     margin-top: 14px;
     padding: 12px 14px;
     border-left: 4px solid var(--green);
-    background: #f0fdf6;
+    background: var(--success-bg);
     border-radius: 8px;
     font-size: 13px;
     line-height: 1.6;
@@ -141,7 +141,7 @@
 }
 
 .scenario-observe strong {
-    color: #166534;
+    color: var(--success-text);
 }
 
 /* Guia de estudo (painel lateral) */

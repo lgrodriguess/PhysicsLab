@@ -8,12 +8,75 @@
     --border: #e8edf4;
     --text: #172033;
     --text-secondary: #64748b;
-    --text-light: #94a3b8;
+    --text-light: #6b7a8f;
     --green: #16a36a;
     --purple: #805ad5;
     --orange: #e58a32;
     --teal: #0e9aa7;
     --sidebar-width: 255px;
+
+    /* Tons de apoio (o modo escuro troca só estas variáveis) */
+    --surface-2: #f8fafc;
+    --surface-3: #f1f5f9;
+    --border-strong: #b9d1fa;
+    --primary-text: #1e40af;
+    --success-bg: #eafaf2;
+    --success-border: #b7ebd0;
+    --success-text: #166534;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --danger-text: #dc2626;
+    --warn-bg: #fffbeb;
+    --warn-border: #fde68a;
+    --warn-text: #92400e;
+    --dots: #d9e2ef;
+}
+
+/* Modo escuro (só na tela; a impressão continua clara) */
+@media screen {
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --primary: #3b82f6;
+        --primary-dark: #2563eb;
+        --primary-light: #172a4a;
+        --background: #0f1623;
+        --surface: #172033;
+        --surface-2: #1c2740;
+        --surface-3: #243049;
+        --border: #2a3650;
+        --border-strong: #3b5b94;
+        --text: #e5e9f0;
+        --text-secondary: #a3b0c2;
+        --text-light: #8a97ab;
+        --primary-text: #93c5fd;
+        --success-bg: #12301f;
+        --success-border: #1f5135;
+        --success-text: #86efac;
+        --danger-bg: #3a1717;
+        --danger-border: #6b2525;
+        --danger-text: #fca5a5;
+        --warn-bg: #3a2c0e;
+        --warn-border: #6b5418;
+        --warn-text: #fcd34d;
+        --dots: #243049;
+    }
+
+    /* Os desenhos dos simuladores são feitos para fundo claro: viram um "quadro" claro */
+    :root[data-theme="dark"] .page svg[role="img"]:not(.atom) {
+        background: #f4f7fc;
+        border-radius: 10px;
+    }
+
+    /* Ícones coloridos com fundo pastel ficam mais discretos */
+    :root[data-theme="dark"] .module-icon,
+    :root[data-theme="dark"] .summary-choice-icon {
+        background: var(--surface-3) !important;
+    }
+}
+
+/* Texto maior (botão "A+" no topo) */
+body.large-text .page-container {
+    zoom: 1.15;
 }
 
 * {

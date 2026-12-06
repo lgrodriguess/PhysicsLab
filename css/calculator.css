@@ -55,12 +55,12 @@
 }
 
 .calc-formula-item:hover {
-    background: #f8fbff;
+    background: var(--surface-2);
 }
 
 .calc-formula-item.active {
     background: var(--primary-light);
-    border-color: #b9d1fa;
+    border-color: var(--border-strong);
 }
 
 .calc-formula-item.active span {
@@ -82,7 +82,7 @@
 }
 
 .calc-target {
-    background: #f8fafc;
+    background: var(--surface-2);
     border: 1px solid var(--border);
     color: var(--text-secondary);
     border-radius: 999px;
@@ -93,7 +93,7 @@
 }
 
 .calc-target:hover {
-    border-color: #93b7f5;
+    border-color: var(--border-strong);
 }
 
 .calc-target.active {
@@ -128,7 +128,7 @@
     padding: 11px 12px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: #f8fafc;
+    background: var(--surface-2);
     color: var(--text);
     font-family: inherit;
     font-size: 13px;
@@ -138,14 +138,14 @@
 
 .calc-input-row input:focus {
     border-color: var(--primary);
-    background: white;
+    background: var(--surface);
 }
 
 .calc-prefix,
 .calc-unit {
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: white;
+    background: var(--surface);
     color: var(--primary);
     font-family: inherit;
     font-size: 11px;
@@ -183,11 +183,11 @@
 }
 
 .calc-result > strong.error {
-    color: #dc2626;
+    color: var(--danger-text);
 }
 
 .calc-steps {
-    border-top: 1px solid #dbe7fb;
+    border-top: 1px solid var(--border);
     padding-top: 14px;
     margin-top: 4px;
     display: flex;
@@ -237,7 +237,7 @@
     justify-content: space-between;
     gap: 10px;
     padding: 3px 0;
-    border-bottom: 1px dashed #dbe7fb;
+    border-bottom: 1px dashed var(--border);
 }
 
 .calc-result .calc-steps strong {
@@ -275,7 +275,7 @@
     flex-direction: column;
     gap: 3px;
     padding: 10px 0;
-    border-bottom: 1px solid #f1f4f8;
+    border-bottom: 1px solid var(--border);
 }
 
 .calc-history li:last-child {

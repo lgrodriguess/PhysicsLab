@@ -4,6 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PHYSICS LAB</title>
+    <meta name="description" content="Laboratório virtual de física: simuladores, resumos, exercícios e simulados no estilo ENEM.">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <!-- Aplica o tema salvo antes de desenhar a página (evita piscar claro no modo escuro) -->
+    <script>
+        try {
+            const saved = JSON.parse(localStorage.getItem("physicslab.theme"));
+            const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+            if (dark) document.documentElement.dataset.theme = "dark";
+        } catch {}
+    </script>
 
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
@@ -16,6 +29,7 @@
     <link rel="stylesheet" href="css/exercises.css">
     <link rel="stylesheet" href="css/electrostatics.css">
     <link rel="stylesheet" href="css/classroom.css">
+    <link rel="stylesheet" href="css/study.css">
     <link rel="stylesheet" href="css/decorations.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,13 +40,17 @@
     <script src="js/data/formulas.js" defer></script>
     <script src="js/data/summaries.js" defer></script>
     <script src="js/data/exercise-bank.js" defer></script>
+    <script src="js/data/enem.js" defer></script>
+    <script src="js/data/study.js" defer></script>
     <script src="js/navigation.js" defer></script>
+    <script src="js/features/sheet.js" defer></script>
     <script src="js/physics/circuits.js" defer></script>
     <script src="js/physics/magnetism.js" defer></script>
     <script src="js/physics/electrostatics.js" defer></script>
     <script src="js/physics/capacitors.js" defer></script>
     <script src="js/features/theory.js" defer></script>
     <script src="js/features/summaries.js" defer></script>
+    <script src="js/features/study.js" defer></script>
     <script src="js/features/calculator.js" defer></script>
     <script src="js/features/exercises.js" defer></script>
     <script src="js/features/classroom.js" defer></script>
@@ -79,6 +97,28 @@
             </div>
 
             <div class="sidebar-section">
+                <span class="section-label">ESTUDO</span>
+                <nav class="navigation">
+                    <button class="nav-item" data-page="enem">
+                        <span class="nav-icon">✍</span>
+                        <span>Simulados ENEM</span>
+                    </button>
+                    <button class="nav-item" data-page="flashcards">
+                        <span class="nav-icon">❐</span>
+                        <span>Flashcards</span>
+                    </button>
+                    <button class="nav-item" data-page="support">
+                        <span class="nav-icon">✚</span>
+                        <span>Apoio ao estudo</span>
+                    </button>
+                    <button class="nav-item" data-page="everyday">
+                        <span class="nav-icon">☀</span>
+                        <span>Física no dia a dia</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
                 <span class="section-label">FERRAMENTAS</span>
                 <nav class="navigation">
                     <button class="nav-item" data-page="calculator">
@@ -99,7 +139,7 @@
             <div class="sidebar-footer">
                 <div class="status-indicator"></div>
                 <span id="offline-status" title="Depois do primeiro acesso, o site funciona sem internet">Sistema operacional</span>
-                <span class="version">v1.2</span>
+                <span class="version">v1.3</span>
             </div>
 
         </aside>
@@ -118,6 +158,14 @@
                         <button class="tool-button" id="projector-toggle" type="button" aria-pressed="false" title="Aumenta textos e figuras para projetar na sala">
                             <span aria-hidden="true">🖥</span>
                             <span class="tool-label">Modo projetor</span>
+                        </button>
+                        <button class="tool-button" id="theme-toggle" type="button" aria-pressed="false" title="Fundo escuro, mais confortável para estudar à noite">
+                            <span aria-hidden="true">🌙</span>
+                            <span class="tool-label">Modo escuro</span>
+                        </button>
+                        <button class="tool-button" id="text-toggle" type="button" aria-pressed="false" title="Aumenta o tamanho do texto">
+                            <span aria-hidden="true">A+</span>
+                            <span class="tool-label">Texto maior</span>
                         </button>
                         <button class="tool-button" id="fullscreen-toggle" type="button" aria-pressed="false" title="Ocupa a tela inteira">
                             <span aria-hidden="true">⛶</span>
@@ -1136,6 +1184,45 @@
         <p>Questões numéricas com valores sorteados a cada rodada, mais questões conceituais. Seu desempenho fica salvo neste navegador.</p>
     </div>
 
+    <details class="simulator-panel builder" id="exercise-builder">
+        <summary>
+            <span class="builder-title">📝 Montar simulado ou lista</span>
+            <span class="builder-hint">Escolha os assuntos, a quantidade e o tempo. No fim sai a nota e a correção; também dá para imprimir.</span>
+        </summary>
+        <div class="builder-body">
+            <fieldset class="builder-field">
+                <legend>Assuntos</legend>
+                <label><input type="checkbox" name="builder-topic" value="electrostatics" checked> Eletrostática</label>
+                <label><input type="checkbox" name="builder-topic" value="capacitors" checked> Capacitores</label>
+                <label><input type="checkbox" name="builder-topic" value="circuits" checked> Circuitos</label>
+                <label><input type="checkbox" name="builder-topic" value="magnetism" checked> Magnetismo</label>
+                <label><input type="checkbox" name="builder-topic" value="induction" checked> Indução</label>
+            </fieldset>
+            <label class="builder-field">
+                <span>Quantidade de questões</span>
+                <select id="builder-count">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                </select>
+            </label>
+            <label class="builder-field">
+                <span>Tempo</span>
+                <select id="builder-time">
+                    <option value="0">Sem limite (cronômetro)</option>
+                    <option value="15">15 minutos</option>
+                    <option value="30" selected>30 minutos</option>
+                    <option value="60">60 minutos</option>
+                </select>
+            </label>
+            <button class="primary-button" type="button" id="builder-start">Começar ✓</button>
+            <p class="builder-error" id="builder-error" hidden>Escolha pelo menos um assunto.</p>
+        </div>
+    </details>
+
+    <div id="exercise-sheet"></div>
+
     <div class="exercise-topics">
         <button class="exercise-topic active" data-topic="all">Todos os temas</button>
         <button class="exercise-topic" data-topic="electrostatics">± Eletrostática</button>
@@ -1198,6 +1285,74 @@
     </div>
 </section>
 
+<!-- Simulados no estilo ENEM -->
+<section class="page" id="enem">
+    <div class="page-heading">
+        <span class="eyebrow">ENSINO MÉDIO · VESTIBULAR</span>
+        <h2>Simulados no estilo ENEM</h2>
+        <p>Simulados de física com cronômetro, nota no final e resolução comentada de cada questão.</p>
+    </div>
+
+    <div class="enem-intro" id="enem-intro">
+        <p><strong>As questões destes simulados são autorais:</strong> foram escritas para o PhysicsLab seguindo o formato do ENEM (situação do dia a dia, 5 alternativas). Não são questões de provas anteriores.</p>
+        <p>Para treinar com as provas reais, use as <a id="enem-official" href="#" target="_blank" rel="noopener">provas e gabaritos oficiais do INEP ↗</a>.</p>
+    </div>
+
+    <div class="enem-list" id="enem-list"></div>
+    <div id="enem-sheet"></div>
+</section>
+
+<!-- Flashcards -->
+<section class="page" id="flashcards">
+    <div class="page-heading">
+        <span class="eyebrow">REVISÃO RÁPIDA</span>
+        <h2>Flashcards</h2>
+        <p>Leia a pergunta, pense na resposta e vire o cartão. Marque o que você já sabe: o site lembra neste navegador.</p>
+    </div>
+
+    <div class="flashcards-toolbar">
+        <div class="theory-filters" id="flashcards-filters"></div>
+        <label class="flashcards-option"><input type="checkbox" id="flashcards-review"> Só os que preciso revisar</label>
+    </div>
+    <p class="summary-note" id="flashcards-progress"></p>
+    <div class="flashcards-box" id="flashcards-box"></div>
+    <p class="summary-note flashcards-keys">Atalhos: <kbd>espaço</kbd> vira o cartão, <kbd>→</kbd> "eu sabia", <kbd>←</kbd> "revisar de novo". <button class="text-button" type="button" id="flashcards-reset">Recomeçar do zero</button></p>
+</section>
+
+<!-- Apoio ao estudo -->
+<section class="page" id="support">
+    <div class="page-heading">
+        <span class="eyebrow">BASE PARA A FÍSICA</span>
+        <h2>Apoio ao estudo</h2>
+        <p>O método para resolver questões, a matemática que a física usa, leitura de gráficos, palavras que enganam e como os assuntos se conectam.</p>
+    </div>
+
+    <div class="theory-tabs support-tabs" id="support-tabs" role="tablist" aria-label="Partes do apoio ao estudo">
+        <button class="theory-tab" type="button" role="tab" data-tab="method">🧭 Como resolver</button>
+        <button class="theory-tab" type="button" role="tab" data-tab="math">➗ Matemática básica</button>
+        <button class="theory-tab" type="button" role="tab" data-tab="graphs">📈 Gráficos</button>
+        <button class="theory-tab" type="button" role="tab" data-tab="glossary">💬 Palavras que enganam</button>
+        <button class="theory-tab" type="button" role="tab" data-tab="map">🗺 Mapa dos assuntos</button>
+    </div>
+    <div class="support-content" id="support-content" role="tabpanel"></div>
+</section>
+
+<!-- Física no dia a dia -->
+<section class="page" id="everyday">
+    <div class="page-heading">
+        <span class="eyebrow">FÍSICA NA PRÁTICA</span>
+        <h2>Física no dia a dia</h2>
+        <p>Explicações curtas de fenômenos do cotidiano e experimentos para fazer em casa com materiais simples.</p>
+    </div>
+
+    <div class="theory-filters everyday-filters" id="everyday-filters">
+        <button class="theory-filter active" type="button" data-kind="all">Todos</button>
+        <button class="theory-filter" type="button" data-kind="phenomenon">💡 Fenômenos</button>
+        <button class="theory-filter" type="button" data-kind="experiment">🧪 Experimentos caseiros</button>
+    </div>
+    <div class="everyday-list" id="everyday-list"></div>
+</section>
+
 <!-- Referencial teórico -->
 <section class="page" id="theory">
     <div class="page-heading">
@@ -1217,6 +1372,7 @@
     </div>
 
     <div id="theory-summaries-view" role="tabpanel" aria-labelledby="theory-tab-summaries">
+        <div class="summary-progress" id="summary-progress"></div>
         <div class="summary-picker" id="summary-picker"></div>
         <article class="summary-article" id="summary-article"></article>
     </div>
@@ -1262,12 +1418,43 @@
                     <tr><th>Constante</th><th>Símbolo</th><th>Valor</th><th>Unidade</th></tr>
                 </thead>
                 <tbody>
+                    <tr><td>Aceleração da gravidade (na superfície da Terra)</td><td>g</td><td>9,8 (≈ 10 nas provas)</td><td>m/s²</td></tr>
+                    <tr><td>Velocidade da luz no vácuo</td><td>c</td><td>3,0 × 10⁸</td><td>m/s</td></tr>
+                    <tr><td>Constante da gravitação universal</td><td>G</td><td>6,67 × 10⁻¹¹</td><td>N·m²/kg²</td></tr>
+                    <tr><td>Velocidade do som no ar (20 °C)</td><td>v<sub>som</sub></td><td>≈ 340</td><td>m/s</td></tr>
                     <tr><td>Carga elementar</td><td>e</td><td>1,602 × 10⁻¹⁹</td><td>C</td></tr>
                     <tr><td>Permeabilidade do vácuo</td><td>μ0</td><td>4π × 10⁻⁷</td><td>T·m/A</td></tr>
                     <tr><td>Permissividade do vácuo</td><td>ε0</td><td>8,854 × 10⁻¹²</td><td>F/m</td></tr>
                     <tr><td>Constante eletrostática</td><td>k</td><td>8,99 × 10⁹</td><td>N·m²/C²</td></tr>
                     <tr><td>Massa do elétron</td><td>me</td><td>9,109 × 10⁻³¹</td><td>kg</td></tr>
                     <tr><td>Massa do próton</td><td>mp</td><td>1,673 × 10⁻²⁷</td><td>kg</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="simulator-panel details-panel">
+        <div class="panel-heading">
+            <div>
+                <span class="eyebrow">SISTEMA INTERNACIONAL</span>
+                <h3>Prefixos do SI</h3>
+            </div>
+        </div>
+        <p class="summary-note">Para converter, troque o prefixo pela potência de 10: 5 mA = 5 × 10⁻³ A e 2 km = 2 × 10³ m.</p>
+        <div class="table-responsive">
+            <table class="circuit-table">
+                <thead>
+                    <tr><th>Prefixo</th><th>Símbolo</th><th>Potência de 10</th><th>Exemplo</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>giga</td><td>G</td><td>10⁹</td><td>1 GHz = 1 000 000 000 Hz</td></tr>
+                    <tr><td>mega</td><td>M</td><td>10⁶</td><td>1 MW = 1 000 000 W</td></tr>
+                    <tr><td>quilo</td><td>k</td><td>10³</td><td>1 km = 1000 m</td></tr>
+                    <tr><td>centi</td><td>c</td><td>10⁻²</td><td>1 cm = 0,01 m</td></tr>
+                    <tr><td>mili</td><td>m</td><td>10⁻³</td><td>1 mA = 0,001 A</td></tr>
+                    <tr><td>micro</td><td>µ</td><td>10⁻⁶</td><td>1 µC = 0,000001 C</td></tr>
+                    <tr><td>nano</td><td>n</td><td>10⁻⁹</td><td>1 nm = 0,000000001 m</td></tr>
+                    <tr><td>pico</td><td>p</td><td>10⁻¹²</td><td>1 pF = 10⁻¹² F</td></tr>
                 </tbody>
             </table>
         </div>

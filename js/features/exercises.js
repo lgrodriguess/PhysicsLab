@@ -271,6 +271,60 @@ document.addEventListener("DOMContentLoaded", () => {
         updateStats();
     });
 
+    // ------------------------------------------------------------------
+    // Simulado / lista: sorteia várias questões dos assuntos escolhidos
+    // e mostra tudo numa folha (js/features/sheet.js)
+    // ------------------------------------------------------------------
+    const builder = document.getElementById("exercise-builder");
+    const sheetBox = document.getElementById("exercise-sheet");
+    const practiceParts = [document.querySelector(".exercise-topics"), document.querySelector(".exercise-layout"), builder];
+
+    function buildList(topics, count) {
+        const list = [];
+        const usedConcepts = new Set();
+        for (let n = 0; n < count; n++) {
+            const topic = pick(topics);
+            const concepts = conceptual.filter(c => c.topic === topic && !usedConcepts.has(c.statement));
+            if (concepts.length && Math.random() < 0.4) {
+                const item = pick(concepts);
+                usedConcepts.add(item.statement);
+                const order = shuffle(item.options.map((_, i) => i));
+                list.push({
+                    kind: "choice", label: topicNames[topic],
+                    statement: escapeHTML(item.statement),
+                    options: order.map(i => item.options[i]),
+                    correct: order.indexOf(item.correct),
+                    explanation: item.explanation
+                });
+            } else {
+                const gen = pick(generators.filter(g => g.topic === topic));
+                list.push({ kind: "numeric", label: topicNames[topic], ...gen.build() });
+            }
+        }
+        return list;
+    }
+
+    document.getElementById("builder-start").addEventListener("click", () => {
+        const topics = [...builder.querySelectorAll('input[name="builder-topic"]:checked')].map(i => i.value);
+        document.getElementById("builder-error").hidden = topics.length > 0;
+        if (!topics.length) return;
+
+        const count = Number(document.getElementById("builder-count").value);
+        const minutes = Number(document.getElementById("builder-time").value);
+        practiceParts.forEach(el => { el.hidden = true; });
+
+        window.PhysicsLabSheet.render(sheetBox, buildList(topics, count), {
+            title: `Simulado de Física III (${count} questões)`,
+            subtitle: topics.map(t => topicNames[t]).join(" · ").toUpperCase(),
+            minutes,
+            onClose() {
+                sheetBox.innerHTML = "";
+                practiceParts.forEach(el => { el.hidden = false; });
+            }
+        });
+        sheetBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
     updateStats();
     newQuestion();
 });

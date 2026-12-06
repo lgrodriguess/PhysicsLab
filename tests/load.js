@@ -10,7 +10,7 @@ function loadSite() {
     const context = { window: {}, console, Math, Number, Intl };
     vm.createContext(context);
 
-    for (const file of ["js/utils.js", "js/data/formulas.js", "js/data/guides.js", "js/data/summaries.js"]) {
+    for (const file of ["js/utils.js", "js/data/formulas.js", "js/data/guides.js", "js/data/summaries.js", "js/data/enem.js", "js/data/study.js"]) {
         const code = fs.readFileSync(path.join(root, file), "utf8");
         vm.runInContext(code, context, { filename: file });
     }
@@ -19,7 +19,9 @@ function loadSite() {
         utils: context.window.PhysicsUtils,
         formulas: context.window.PhysicsLabFormulas,
         guides: context.window.PhysicsLabGuides,
-        summaries: context.window.PhysicsLabSummaries
+        summaries: context.window.PhysicsLabSummaries,
+        enem: context.window.PhysicsLabEnem,
+        study: context.window.PhysicsLabStudy
     };
 }
 
