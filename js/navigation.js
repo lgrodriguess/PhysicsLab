@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
         capacitors: "Capacitores",
         circuits: "Circuitos elétricos",
         magnetism: "Magnetismo",
+        fields: "Campo de correntes",
         induction: "Indução eletromagnética",
         calculator: "Calculadora",
         exercises: "Exercícios",

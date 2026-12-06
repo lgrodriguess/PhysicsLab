@@ -13,7 +13,7 @@ Objetivo: transformar o PhysicsLab numa ferramenta que **professores usem em sal
 
 ## Fase 2: completar o eletromagnetismo
 
-- [ ] Campo magnético de fio retilíneo, espira e solenoide (linhas de campo + regra da mão direita)
+- [x] Campo magnético de fio retilíneo, espira e solenoide (linhas de campo + regra da mão direita)
 - [ ] Força magnética em fio com corrente (e força entre fios paralelos)
 - [ ] Transformador (relação de espiras, tensões e correntes)
 - [ ] Gerador e corrente alternada (FEM senoidal, valor eficaz)

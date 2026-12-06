@@ -46,6 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const RESET_BUTTONS = {
         circuits: "reset-circuit",
         magnetism: "mag-reset",
+        fields: "field-reset",
         induction: "induction-reset",
         electrostatics: "es-reset",
         capacitors: "cap-reset"

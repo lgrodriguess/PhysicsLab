@@ -6,7 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { loadSite, makeSolver, close } = require("./load");
 
-const { formulas, guides } = loadSite();
+const { formulas, guides, utils } = loadSite();
 const solve = makeSolver(formulas);
 const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 
@@ -157,4 +157,28 @@ test("capacitores: aproximar as placas 4× multiplica C por 4", () => {
     const closer = scenario("capacitors", "closer").values;
     const C = v => solve("capplate", "C", { kappa: Number(v["cap-material"]), A: v["cap-area"], d: v["cap-dist"] });
     assert.ok(close(C(closer) / C(air), 4));
+});
+
+// ---- Campo de correntes ----
+// Calcula B pelas fórmulas da calculadora (medidas do simulador em cm)
+function fieldB(id) {
+    const v = scenario("fields", id).values;
+    const I = v["field-current"];
+    if (v["field-source"] === "wire") return solve("wire", "B", { I, d: v["field-distance"] / 100 });
+    if (v["field-source"] === "loop") return solve("loop", "B", { N: v["field-turns"], I, R: v["field-radius"] / 100 });
+    return solve("solenoid", "B", { N: v["field-turns"], L: v["field-length"] / 100, I });
+}
+
+test("campo de correntes: o valor de B citado em cada cenário está certo", () => {
+    for (const s of guides.fields.scenarios) {
+        const text = `B = ${utils.formatSI(fieldB(s.id), "T")}`;
+        assert.ok(s.observe.includes(text), `"${s.label}" deveria citar "${text}"`);
+    }
+});
+
+test("campo de correntes: proporções citadas nos textos", () => {
+    assert.ok(close(fieldB("wire-far"), fieldB("wire") / 2));
+    assert.ok(close(fieldB("coil"), 100 * fieldB("loop")));
+    assert.ok(close(fieldB("solenoid-long"), fieldB("solenoid") / 2));
+    assert.ok(close(fieldB("loop") / fieldB("wire"), Math.PI));
 });

@@ -221,6 +221,81 @@ window.PhysicsLabGuides = {
         ]
     },
 
+    fields: {
+        title: "Campo magnético de correntes",
+        goals: [
+            "Ver que toda corrente elétrica cria um campo magnético à sua volta (experiência de Ørsted).",
+            "Usar a regra da mão direita para achar o sentido de B em um fio, em uma espira e em um solenoide.",
+            "Comparar as três fórmulas e descobrir o que deixa o campo mais forte."
+        ],
+        scenarios: [
+            {
+                id: "wire", label: "Fio com 5 A, a 10 cm",
+                values: { "field-source": "wire", "field-current": 5, "field-direction": "1", "field-distance": 10 },
+                observe: "As linhas são círculos em volta do fio. Com a corrente saindo da tela, elas giram no sentido anti-horário. B = 10 µT, só 0,2 do campo da Terra."
+            },
+            {
+                id: "wire-far", label: "Dobrar a distância (20 cm)",
+                values: { "field-source": "wire", "field-current": 5, "field-direction": "1", "field-distance": 20 },
+                observe: "Com o dobro da distância, o campo cai pela metade: B = 5 µT. As linhas ficam mais espaçadas longe do fio."
+            },
+            {
+                id: "wire-reverse", label: "Inverter a corrente",
+                values: { "field-source": "wire", "field-current": 5, "field-direction": "-1", "field-distance": 10 },
+                observe: "Com a corrente entrando na tela, as linhas passam a girar no sentido horário. O valor não muda (B = 10 µT); só o sentido muda."
+            },
+            {
+                id: "loop", label: "Espira de uma volta",
+                values: { "field-source": "loop", "field-current": 5, "field-direction": "1", "field-radius": 10, "field-turns": 1 },
+                observe: "No centro, os campos de todos os pedaços da espira se somam no mesmo sentido: B = 31,416 µT, cerca de π vezes o campo do fio reto com a mesma corrente e distância."
+            },
+            {
+                id: "coil", label: "Bobina chata (100 voltas)",
+                values: { "field-source": "loop", "field-current": 5, "field-direction": "1", "field-radius": 10, "field-turns": 100 },
+                observe: "Com 100 voltas no mesmo lugar, cada uma soma o seu campo: o campo fica 100 vezes maior, B = 3,142 mT."
+            },
+            {
+                id: "solenoid", label: "Solenoide (100 espiras em 20 cm)",
+                values: { "field-source": "solenoid", "field-current": 5, "field-direction": "1", "field-turns": 100, "field-length": 20 },
+                observe: "Dentro do solenoide as linhas ficam paralelas e igualmente espaçadas: o campo é uniforme, B = 3,142 mT. Fora, é bem mais fraco. Parece um ímã em barra."
+            },
+            {
+                id: "solenoid-long", label: "Mesmo solenoide esticado (40 cm)",
+                values: { "field-source": "solenoid", "field-current": 5, "field-direction": "1", "field-turns": 100, "field-length": 40 },
+                observe: "As mesmas 100 espiras espalhadas em 40 cm ficam menos apertadas e o campo cai pela metade: B = 1,571 mT. O que importa é N/L, as espiras por metro."
+            }
+        ],
+        questions: [
+            {
+                q: "Como usar a regra da mão direita em um fio retilíneo?",
+                a: "Polegar no sentido da corrente; os dedos dobrados em volta do fio mostram o sentido das linhas de campo, que são círculos."
+            },
+            {
+                q: "E em uma espira ou solenoide?",
+                a: "Dobre os dedos no sentido em que a corrente circula nas voltas: o polegar aponta o sentido de B dentro delas (e indica o polo norte)."
+            },
+            {
+                q: "Se a distância ao fio triplicar, o que acontece com o campo?",
+                a: "Fica três vezes menor, porque B = μ0 · I / (2π · d) é inversamente proporcional a d."
+            },
+            {
+                q: "Um solenoide mais largo (raio maior), com o mesmo N, L e I, tem campo interno maior?",
+                a: "Não. Na fórmula B = μ0 · (N / L) · I o raio não aparece: o campo interno de um solenoide longo só depende das espiras por metro e da corrente."
+            }
+        ],
+        mistakes: [
+            "Achar que as linhas de campo de um fio saem dele como raios. Elas são círculos fechados em volta do fio.",
+            "Usar a mão esquerda ou trocar os papéis: no fio, o polegar é a corrente; na espira e no solenoide, o polegar é o campo.",
+            "Esquecer de converter centímetros para metros antes de usar as fórmulas.",
+            "Pensar que esticar o solenoide não muda nada. Com o mesmo N, um L maior diminui N/L e o campo."
+        ],
+        teacher: [
+            "Comece pelo fio e peça que a turma faça a regra da mão direita com a própria mão antes de aplicar \"Inverter a corrente\".",
+            "Compare \"Fio com 5 A\" e \"Espira de uma volta\": a mesma corrente e a mesma distância dão um campo cerca de 3 vezes maior quando o fio é curvado em círculo.",
+            "O solenoide prepara o próximo assunto: com um núcleo de ferro ele vira um eletroímã, e é a peça básica do transformador."
+        ]
+    },
+
     electrostatics: {
         title: "Eletrostática",
         goals: [
