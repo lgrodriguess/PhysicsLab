@@ -84,8 +84,11 @@ Escolha uma fórmula e calcule **qualquer variável** a partir das outras, com p
 - Estatísticas de desempenho: acertos, total, aproveitamento, sequência atual, melhor sequência e resultado por tema, salvas no navegador
 
 ### ◫ Referencial teórico
-- Conceitos, equações e significado de cada variável
-- Busca por texto e filtro por área
+- **Resumos por matéria** (Eletrostática, Capacitores, Circuitos, Magnetismo e Indução), cada um com:
+  mapa da matéria, ideias principais, formulário com símbolos e unidades, como resolver exercícios,
+  pegadinhas de prova e um checklist "Você sabe…?" com respostas escondidas
+- Botões para abrir o simulador e os exercícios da matéria, e para **imprimir ou salvar em PDF** (sai só o resumo, sem menu)
+- **Fichas de consulta:** conceitos, equações e significado de cada variável, com busca por texto e filtro por área
 - Atalhos para o módulo de simulação correspondente
 
 ---
@@ -160,6 +163,7 @@ PhysicsLab/
 │   ├── utils.js            # Constantes, paleta de cores e funções compartilhadas
 │   ├── data/
 │   │   ├── formulas.js     # Fórmulas da calculadora (isoladas para cada variável)
+│   │   ├── summaries.js    # Resumos de estudo de cada matéria
 │   │   ├── guides.js       # Textos dos guias de estudo e cenários prontos
 │   │   └── exercise-bank.js # Banco de questões (numéricas e conceituais)
 │   ├── physics/
@@ -172,11 +176,13 @@ PhysicsLab/
 │       ├── calculator.js   # Calculadora de fórmulas
 │       ├── exercises.js    # Tela dos exercícios: sorteio, correção e estatísticas
 │       ├── theory.js       # Referencial teórico com busca
+│       ├── summaries.js    # Aba de resumos e versão para impressão
 │       └── classroom.js    # Cenários prontos, guia de estudo e modo projetor
 ├── tests/
 │   ├── load.js             # Carrega os scripts do site dentro do Node
 │   ├── formulas.test.js    # Valores conhecidos e coerência de todas as fórmulas
 │   ├── guides.test.js      # Números dos cenários batem com a física
+│   ├── summaries.test.js   # Resumos completos e com fórmulas que existem
 │   └── utils.test.js       # Formatação de números e constantes
 └── .github/workflows/
     └── tests.yml           # Roda os testes no GitHub a cada push

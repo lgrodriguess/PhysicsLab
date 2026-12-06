@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/simulators.css">
     <link rel="stylesheet" href="css/calculator.css">
     <link rel="stylesheet" href="css/theory.css">
+    <link rel="stylesheet" href="css/summaries.css">
     <link rel="stylesheet" href="css/exercises.css">
     <link rel="stylesheet" href="css/electrostatics.css">
     <link rel="stylesheet" href="css/classroom.css">
@@ -23,6 +24,7 @@
     <script src="js/utils.js" defer></script>
     <script src="js/data/guides.js" defer></script>
     <script src="js/data/formulas.js" defer></script>
+    <script src="js/data/summaries.js" defer></script>
     <script src="js/data/exercise-bank.js" defer></script>
     <script src="js/navigation.js" defer></script>
     <script src="js/physics/circuits.js" defer></script>
@@ -31,6 +33,7 @@
     <script src="js/physics/electrostatics.js" defer></script>
     <script src="js/physics/capacitors.js" defer></script>
     <script src="js/features/theory.js" defer></script>
+    <script src="js/features/summaries.js" defer></script>
     <script src="js/features/calculator.js" defer></script>
     <script src="js/features/exercises.js" defer></script>
     <script src="js/features/classroom.js" defer></script>
@@ -1338,8 +1341,25 @@
     <div class="page-heading">
         <span class="eyebrow">BASE CIENTÍFICA</span>
         <h2>Referencial teórico</h2>
-        <p>Conceitos, equações e grandezas usados nas simulações. Use a busca para encontrar um tema ou uma fórmula.</p>
+        <p>Estude cada matéria pelos resumos ou consulte os conceitos, equações e grandezas usados nas simulações.</p>
     </div>
+
+    <!-- Abas: resumos por matéria (para estudar) e fichas (para consultar) -->
+    <div class="theory-tabs" role="tablist" aria-label="Modo do referencial teórico">
+        <button class="theory-tab active" type="button" role="tab" id="theory-tab-summaries" aria-selected="true" aria-controls="theory-summaries-view" data-view="summaries">
+            <span aria-hidden="true">📖</span> Resumos por matéria
+        </button>
+        <button class="theory-tab" type="button" role="tab" id="theory-tab-cards" aria-selected="false" aria-controls="theory-cards-view" data-view="cards">
+            <span aria-hidden="true">🗂</span> Fichas de consulta
+        </button>
+    </div>
+
+    <div id="theory-summaries-view" role="tabpanel" aria-labelledby="theory-tab-summaries">
+        <div class="summary-picker" id="summary-picker"></div>
+        <article class="summary-article" id="summary-article"></article>
+    </div>
+
+    <div id="theory-cards-view" role="tabpanel" aria-labelledby="theory-tab-cards" hidden>
 
     <div class="simulator-panel theory-toolbar">
         <div class="theory-search">
@@ -1363,6 +1383,8 @@
         <div class="placeholder-icon">⌕</div>
         <h3>Nenhum tópico encontrado</h3>
         <p>Tente outro termo de busca ou altere o filtro.</p>
+    </div>
+
     </div>
 
     <div class="simulator-panel details-panel">

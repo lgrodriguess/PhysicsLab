@@ -1,0 +1,436 @@
+/* Resumos por matéria (Referencial teórico) e versão para impressão */
+
+/* Abas: resumos × fichas */
+.theory-tabs {
+    display: inline-flex;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 20px;
+}
+
+.theory-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: 9px;
+    padding: 9px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.theory-tab:hover {
+    color: var(--primary);
+}
+
+.theory-tab.active {
+    background: var(--primary);
+    color: white;
+}
+
+.theory-tab:focus-visible,
+.summary-choice:focus-visible,
+.summary-action:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+/* Escolha da matéria */
+.summary-picker {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.summary-choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: left;
+    transition: 0.2s;
+}
+
+.summary-choice:hover {
+    border-color: #93b7f5;
+}
+
+.summary-choice-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.summary-choice.green .summary-choice-icon { background: #eafaf2; color: var(--green); }
+.summary-choice.teal .summary-choice-icon { background: #e6f7f8; color: var(--teal); }
+.summary-choice.blue .summary-choice-icon { background: #eff6ff; color: var(--primary); }
+.summary-choice.purple .summary-choice-icon { background: #f3efff; color: var(--purple); }
+.summary-choice.orange .summary-choice-icon { background: #fff5e9; color: var(--orange); }
+
+.summary-choice.active {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px #2563eb22;
+}
+
+/* O resumo */
+.summary-article {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+}
+
+.summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.summary-header h3 {
+    font-size: 26px;
+    letter-spacing: -0.8px;
+    margin: 10px 0 6px;
+}
+
+.summary-header p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 620px;
+}
+
+.summary-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.summary-action {
+    background: var(--surface);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.summary-action:hover {
+    border-color: var(--primary);
+}
+
+.summary-action.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.summary-action.primary:hover {
+    background: var(--primary-dark);
+}
+
+.summary-section {
+    padding: 22px 0 4px;
+}
+
+.summary-section h4 {
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.summary-note {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin: 10px 0;
+}
+
+/* Mapa da matéria: sequência numerada com setas */
+.summary-map {
+    list-style: none;
+    counter-reset: map;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.summary-map li {
+    counter-increment: map;
+    position: relative;
+    background: var(--background);
+    border-radius: 11px;
+    padding: 14px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.summary-map li::before {
+    content: counter(map);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.summary-map li:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -17px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-weight: 700;
+}
+
+.summary-map strong {
+    font-size: 13px;
+}
+
+.summary-map span {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+/* Ideias principais */
+.summary-ideas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.summary-idea {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+.summary-idea strong {
+    font-size: 13px;
+}
+
+.summary-idea p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text);
+    margin-top: 6px;
+}
+
+/* Formulário */
+.summary-formulas {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.summary-formulas th,
+.summary-formulas td {
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+.summary-formulas thead th {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    background: var(--background);
+}
+
+.summary-formulas tbody th {
+    font-weight: 700;
+    width: 26%;
+}
+
+.summary-formulas .formula {
+    font-size: 15px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.summary-vars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    color: var(--text-secondary);
+}
+
+/* Método e pegadinhas lado a lado */
+.summary-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.summary-steps,
+.summary-traps {
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+}
+
+.summary-steps li,
+.summary-traps li {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.summary-traps li::marker {
+    color: var(--orange);
+}
+
+.summary-checklist {
+    display: grid;
+    gap: 8px;
+}
+
+/* Rodapé só aparece na impressão */
+.summary-print-footer {
+    display: none;
+}
+
+/* Telas menores */
+@media (max-width: 1200px) {
+    .summary-picker {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .summary-map {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .summary-map li::after {
+        display: none;
+    }
+}
+
+@media (max-width: 850px) {
+    .summary-header,
+    .summary-columns {
+        display: block;
+    }
+
+    .summary-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 14px;
+    }
+
+    .summary-ideas {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-formulas .formula {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 600px) {
+    .summary-picker,
+    .summary-map {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-article {
+        padding: 20px 18px;
+    }
+}
+
+/* ---------------- Impressão / PDF ----------------
+   Com body.printing-summary, imprime só o resumo, sem menu nem botões. */
+@media print {
+    body.printing-summary {
+        background: white;
+    }
+
+    body.printing-summary .sidebar,
+    body.printing-summary .topbar,
+    body.printing-summary .page-heading,
+    body.printing-summary .theory-tabs,
+    body.printing-summary .summary-picker,
+    body.printing-summary .summary-actions,
+    body.printing-summary #theory-cards-view,
+    body.printing-summary #theory > :not(#theory-summaries-view),
+    body.printing-summary .guide-overlay,
+    body.printing-summary .guide-drawer,
+    body.printing-summary .summary-note {
+        display: none !important;
+    }
+
+    body.printing-summary .main-content {
+        margin: 0;
+        width: 100%;
+    }
+
+    body.printing-summary .page-container {
+        padding: 0;
+        background: none;
+        zoom: 1;
+    }
+
+    body.printing-summary .summary-article {
+        border: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    body.printing-summary .summary-map li,
+    body.printing-summary .summary-idea,
+    body.printing-summary .guide-question,
+    body.printing-summary .summary-formulas tr {
+        break-inside: avoid;
+    }
+
+    body.printing-summary .summary-section h4 {
+        break-after: avoid;
+    }
+
+    body.printing-summary .summary-print-footer {
+        display: block;
+        margin-top: 24px;
+        padding-top: 10px;
+        border-top: 1px solid #cbd5e1;
+        font-size: 10px;
+        color: #64748b;
+        text-align: center;
+    }
+
+    body.printing-summary * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        animation: none !important;
+    }
+}
