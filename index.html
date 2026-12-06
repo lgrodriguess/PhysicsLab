@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PHYSICS LAB</title>
+    <title>PhysicsLab</title>
     <meta name="description" content="Laboratório virtual de física: simuladores, resumos, exercícios e simulados no estilo ENEM.">
     <meta name="theme-color" content="#2563eb">
     <link rel="manifest" href="manifest.webmanifest">
@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="css/decorations.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
     <!-- Scripts (ordem importa: utilitários e dados primeiro, depois quem usa) -->
     <script src="js/utils.js" defer></script>
     <script src="js/data/guides.js" defer></script>
@@ -63,44 +63,91 @@
         <!-- Menu lateral -->
         <aside class="sidebar">
             <div class="brand">
-                <div class="brand-icon">P</div>
+                <img class="brand-icon" src="icons/icon.svg" alt="" width="40" height="40">
                 <div class="brand-text">
-                    <h1>PHYSICS<span>LAB</span></h1>
-                    <p>LABORATÓRIO VIRTUAL</p>
+                    <h1>Physics<span>Lab</span></h1>
+                    <p>Caderno de física</p>
                 </div>
             </div>
 
             <div class="sidebar-section">
-                <span class="section-label">MENU PRINCIPAL</span>
                 <nav class="navigation">
                     <button class="nav-item active" data-page="home">
                         <span class="nav-icon">⌂</span>
                         <span>Início</span>
                     </button>
-                    <button class="nav-item" data-page="electrostatics">
-                        <span class="nav-icon">±</span>
-                        <span>Eletrostática</span>
-                    </button>
-                    <button class="nav-item" data-page="capacitors">
-                        <span class="nav-icon">⫴</span>
-                        <span>Capacitores</span>
-                    </button>
-                    <button class="nav-item" data-page="circuits">
-                        <span class="nav-icon">ϟ</span>
-                        <span>Circuitos elétricos</span>
-                    </button>
-                    <button class="nav-item" data-page="magnetism">
-                        <span class="nav-icon">◎</span>
-                        <span>Magnetismo</span>
-                    </button>
                 </nav>
             </div>
 
             <div class="sidebar-section">
-                <span class="section-label">ESTUDO</span>
+                <span class="section-label">Matérias</span>
+                <nav class="navigation" aria-label="Matérias">
+                    <div class="nav-subject" data-subject="electrostatics" data-has-sim>
+                        <button class="nav-item" type="button" aria-expanded="false">
+                            <span class="nav-icon">±</span>
+                            <span>Eletrostática</span>
+                        </button>
+                        <div class="nav-sub">
+                            <button class="nav-subitem" type="button" data-part="sim">Simulador</button>
+                            <button class="nav-subitem" type="button" data-part="summary">Resumo</button>
+                            <button class="nav-subitem" type="button" data-part="practice">Exercícios</button>
+                        </div>
+                    </div>
+                    <div class="nav-subject" data-subject="capacitors" data-has-sim>
+                        <button class="nav-item" type="button" aria-expanded="false">
+                            <span class="nav-icon">⫴</span>
+                            <span>Capacitores</span>
+                        </button>
+                        <div class="nav-sub">
+                            <button class="nav-subitem" type="button" data-part="sim">Simulador</button>
+                            <button class="nav-subitem" type="button" data-part="summary">Resumo</button>
+                            <button class="nav-subitem" type="button" data-part="practice">Exercícios</button>
+                        </div>
+                    </div>
+                    <div class="nav-subject" data-subject="circuits" data-has-sim>
+                        <button class="nav-item" type="button" aria-expanded="false">
+                            <span class="nav-icon">ϟ</span>
+                            <span>Circuitos elétricos</span>
+                        </button>
+                        <div class="nav-sub">
+                            <button class="nav-subitem" type="button" data-part="sim">Simulador</button>
+                            <button class="nav-subitem" type="button" data-part="summary">Resumo</button>
+                            <button class="nav-subitem" type="button" data-part="practice">Exercícios</button>
+                        </div>
+                    </div>
+                    <div class="nav-subject" data-subject="magnetism" data-has-sim>
+                        <button class="nav-item" type="button" aria-expanded="false">
+                            <span class="nav-icon">◎</span>
+                            <span>Magnetismo</span>
+                        </button>
+                        <div class="nav-sub">
+                            <button class="nav-subitem" type="button" data-part="sim">Simulador</button>
+                            <button class="nav-subitem" type="button" data-part="summary">Resumo</button>
+                            <button class="nav-subitem" type="button" data-part="practice">Exercícios</button>
+                        </div>
+                    </div>
+                    <div class="nav-subject" data-subject="induction">
+                        <button class="nav-item" type="button" aria-expanded="false">
+                            <span class="nav-icon">↝</span>
+                            <span>Indução eletromagnética</span>
+                        </button>
+                        <div class="nav-sub">
+                            <button class="nav-subitem" type="button" data-part="summary">Resumo</button>
+                            <button class="nav-subitem" type="button" data-part="practice">Exercícios</button>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
+                <span class="section-label">Estudo</span>
                 <nav class="navigation">
+                    <button class="nav-item" data-page="exercises">
+                        <span class="nav-icon">✎</span>
+                        <span>Exercícios</span>
+                    </button>
                     <button class="nav-item" data-page="enem">
-                        <span class="nav-icon">✍</span>
+                        <span class="nav-icon">✓</span>
                         <span>Simulados ENEM</span>
                     </button>
                     <button class="nav-item" data-page="flashcards">
@@ -108,37 +155,28 @@
                         <span>Flashcards</span>
                     </button>
                     <button class="nav-item" data-page="support">
-                        <span class="nav-icon">✚</span>
+                        <span class="nav-icon">?</span>
                         <span>Apoio ao estudo</span>
                     </button>
                     <button class="nav-item" data-page="everyday">
-                        <span class="nav-icon">☀</span>
+                        <span class="nav-icon">≈</span>
                         <span>Física no dia a dia</span>
                     </button>
                 </nav>
             </div>
 
             <div class="sidebar-section">
-                <span class="section-label">FERRAMENTAS</span>
+                <span class="section-label">Ferramentas</span>
                 <nav class="navigation">
                     <button class="nav-item" data-page="calculator">
                         <span class="nav-icon">∑</span>
                         <span>Calculadora</span>
                     </button>
-                    <button class="nav-item" data-page="exercises">
-                        <span class="nav-icon">✎</span>
-                        <span>Exercícios</span>
-                    </button>
-                    <button class="nav-item" data-page="theory">
-                        <span class="nav-icon">◫</span>
-                        <span>Referencial teórico</span>
-                    </button>
                 </nav>
             </div>
 
             <div class="sidebar-footer">
-                <div class="status-indicator"></div>
-                <span id="offline-status" title="Depois do primeiro acesso, o site funciona sem internet">Sistema operacional</span>
+                <span id="offline-status" title="Depois do primeiro acesso, o site funciona sem internet">Funciona sem internet</span>
                 <span class="version">v1.3</span>
             </div>
 
@@ -147,20 +185,15 @@
         <main class="main-content">
             <!-- Barra do topo (mostra a página atual) -->
             <header class="topbar">
-                <div class="breadcrumb">
-                    <span>PHYSICS LAB</span>
-                    <span class="breadcrumb-divider">/</span>
-                    <strong id="current-page">Início</strong>
-                </div>
 
                 <div class="topbar-right">
                     <div class="classroom-tools">
                         <button class="tool-button" id="projector-toggle" type="button" aria-pressed="false" title="Aumenta textos e figuras para projetar na sala">
-                            <span aria-hidden="true">🖥</span>
+                            <svg class="tool-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>
                             <span class="tool-label">Modo projetor</span>
                         </button>
                         <button class="tool-button" id="theme-toggle" type="button" aria-pressed="false" title="Fundo escuro, mais confortável para estudar à noite">
-                            <span aria-hidden="true">🌙</span>
+                            <svg class="tool-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
                             <span class="tool-label">Modo escuro</span>
                         </button>
                         <button class="tool-button" id="text-toggle" type="button" aria-pressed="false" title="Aumenta o tamanho do texto">
@@ -168,15 +201,10 @@
                             <span class="tool-label">Texto maior</span>
                         </button>
                         <button class="tool-button" id="fullscreen-toggle" type="button" aria-pressed="false" title="Ocupa a tela inteira">
-                            <span aria-hidden="true">⛶</span>
+                            <svg class="tool-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
                             <span class="tool-label">Tela cheia</span>
                         </button>
                     </div>
-                    <div class="system-status">
-                        <span class="status-indicator"></span>
-                        Ambiente de aprendizagem
-                    </div>
-                    <div class="profile-icon">PL</div>
                 </div>
 
             </header>
@@ -184,164 +212,90 @@
             <div class="page-container">
                 <!-- Página inicial -->
                 <section class="page active" id="home">
-                    <div class="welcome-section">
-                        <div>
-                            <span class="eyebrow">LABORATÓRIO INTERATIVO DE FÍSICA III</span>
-
-                            <h2>Explore a Física.<br>
-                                <span>Entenda o universo.</span>
-                            </h2>
-
+                    <header class="home-intro">
+                        <div class="home-text">
+                            <h2>Simuladores, resumos e simulados de física</h2>
                             <p>
-                                Explore fenômenos elétricos e magnéticos através
-                                de simulações, cálculos e experimentos interativos.
+                                Para o professor projetar na aula e para o aluno estudar sozinho:
+                                mude os valores, veja o fenômeno acontecer e confira as contas.
                             </p>
-
-                            <button class="primary-button" data-go="circuits">
-                                Explorar laboratório
-                                <span>→</span>
-                            </button>
+                            <div class="home-actions">
+                                <button class="primary-button" data-go="electrostatics">Abrir um simulador <span>→</span></button>
+                                <button class="secondary-button" data-go="enem">Fazer um simulado ENEM</button>
+                            </div>
                         </div>
 
-                        <div class="hero-visual">
-                            <!-- Átomo animado: núcleo (prótons e nêutrons) e elétrons em órbitas inclinadas -->
-                            <svg class="atom" viewBox="-130 -125 260 250" role="img" aria-label="Átomo com elétrons girando ao redor do núcleo">
-                                <defs>
-                                    <radialGradient id="atom-proton" cx="35%" cy="30%" r="75%">
-                                        <stop offset="0" stop-color="#93c5fd"/>
-                                        <stop offset="0.45" stop-color="#3b82f6"/>
-                                        <stop offset="1" stop-color="#1d4ed8"/>
-                                    </radialGradient>
-                                    <radialGradient id="atom-neutron" cx="35%" cy="30%" r="75%">
-                                        <stop offset="0" stop-color="#ffffff"/>
-                                        <stop offset="0.5" stop-color="#dbe7fb"/>
-                                        <stop offset="1" stop-color="#93b7f5"/>
-                                    </radialGradient>
-                                    <radialGradient id="atom-glow">
-                                        <stop offset="0" stop-color="#3b82f6" stop-opacity="0.35"/>
-                                        <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
-                                    </radialGradient>
-                                </defs>
-
-                                <circle r="70" fill="url(#atom-glow)"/>
-                                <circle class="atom-pulse" r="36"/>
-
-                                <g transform="rotate(0)">
-                                    <ellipse class="atom-orbit" rx="108" ry="36"/>
-                                    <circle class="atom-trail" r="4" fill="#3b82f6">
-                                        <animateMotion dur="4.2s" begin="-0.12s" repeatCount="indefinite" path="M -108 0 A 108 36 0 1 1 108 0 A 108 36 0 1 1 -108 0"/>
-                                    </circle>
-                                    <circle class="atom-electron" r="6.5" fill="#3b82f6">
-                                        <animateMotion dur="4.2s" begin="0.00s" repeatCount="indefinite" path="M -108 0 A 108 36 0 1 1 108 0 A 108 36 0 1 1 -108 0"/>
-                                    </circle>
+                        <!-- Figura de caderno: linhas de campo de um dipolo, com as anotações do "experimento" -->
+                        <figure class="home-figure">
+                            <svg viewBox="0 0 320 200" role="img" aria-label="Desenho das linhas de campo elétrico entre uma carga positiva e uma negativa">
+                                <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                                    <path d="M98 100 H222"/>
+                                    <path d="M94 90 Q160 50 226 90"/>
+                                    <path d="M94 110 Q160 150 226 110"/>
+                                    <path d="M88 84 Q160 6 232 84" opacity=".65"/>
+                                    <path d="M88 116 Q160 194 232 116" opacity=".65"/>
+                                    <path d="M154 95 L161 100 L154 105"/>
+                                    <path d="M154 65 L161 70 L154 75"/>
+                                    <path d="M154 125 L161 130 L154 135"/>
                                 </g>
-                                <g transform="rotate(60)">
-                                    <ellipse class="atom-orbit" rx="108" ry="36"/>
-                                    <circle class="atom-trail" r="4" fill="#3b82f6">
-                                        <animateMotion dur="5.6s" begin="-1.72s" repeatCount="indefinite" path="M -108 0 A 108 36 0 1 1 108 0 A 108 36 0 1 1 -108 0"/>
-                                    </circle>
-                                    <circle class="atom-electron" r="6.5" fill="#3b82f6">
-                                        <animateMotion dur="5.6s" begin="-1.60s" repeatCount="indefinite" path="M -108 0 A 108 36 0 1 1 108 0 A 108 36 0 1 1 -108 0"/>
-                                    </circle>
-                                </g>
-                                <g transform="rotate(-60)">
-                                    <ellipse class="atom-orbit" rx="108" ry="36"/>
-                                    <circle class="atom-trail" r="4" fill="#8b5cf6">
-                                        <animateMotion dur="7s" begin="-4.22s" repeatCount="indefinite" path="M -108 0 A 108 36 0 1 1 108 0 A 108 36 0 1 1 -108 0"/>
-                                    </circle>
-                                    <circle class="atom-electron" r="6.5" fill="#8b5cf6">
-                                        <animateMotion dur="7s" begin="-4.10s" repeatCount="indefinite" path="M -108 0 A 108 36 0 1 1 108 0 A 108 36 0 1 1 -108 0"/>
-                                    </circle>
-                                </g>
-
-                                <g class="atom-nucleus">
-                                    <circle cx="-11.7" cy="-9.1" r="11.5" fill="url(#atom-neutron)"/>
-                                    <circle cx="10.4" cy="-11.7" r="11.5" fill="url(#atom-proton)"/>
-                                    <circle cx="-1.3" cy="9.1" r="11.5" fill="url(#atom-proton)"/>
-                                    <circle cx="15.6" cy="7.8" r="11.5" fill="url(#atom-neutron)"/>
-                                    <circle cx="-16.9" cy="7.8" r="11.5" fill="url(#atom-proton)"/>
-                                    <circle cx="2.6" cy="-1.3" r="11.5" fill="url(#atom-neutron)"/>
-                                    <circle cx="1.3" cy="-19.5" r="11.5" fill="url(#atom-proton)"/>
+                                <circle cx="80" cy="100" r="15" class="fig-charge"/>
+                                <path d="M73 100 H87 M80 93 V107" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="240" cy="100" r="15" class="fig-charge"/>
+                                <path d="M233 100 H247" stroke="currentColor" stroke-width="2"/>
+                                <g class="fig-note">
+                                    <text x="14" y="58">q₁ = +2 µC</text>
+                                    <text x="232" y="58">q₂ = −2 µC</text>
+                                    <text x="128" y="190">d = 30 cm</text>
                                 </g>
                             </svg>
-                        </div>
-                    </div>
+                            <figcaption>Fig. 1 · Linhas de campo de um dipolo elétrico.</figcaption>
+                        </figure>
+                    </header>
 
-                    <div class="section-heading">
-                        <div>
-                            <span class="eyebrow">ÁREA DE APRENDIZAGEM</span>
-                            <h3>Laboratório virtual</h3>
-                            <p>Selecione um módulo para começar sua exploração.</p>
-                        </div>
-                    </div>
+                    <section class="home-index" aria-labelledby="index-sims">
+                        <h3 id="index-sims">Matérias</h3>
+                        <ol class="index-list">
+                            <li><button class="index-row" data-open-subject="electrostatics">
+                                <span class="index-num">01</span><span class="thumb electrostatics" aria-hidden="true"></span>
+                                <span class="index-text"><strong>Cargas e campo elétrico</strong><small>Posicione cargas e veja o campo, o potencial e a força em qualquer ponto.</small></span>
+                            </button></li>
+                            <li><button class="index-row" data-open-subject="capacitors">
+                                <span class="index-num">02</span><span class="thumb capacitors" aria-hidden="true"></span>
+                                <span class="index-text"><strong>Capacitores</strong><small>Altere placas, tensão e dielétrico; compare associações em série e paralelo.</small></span>
+                            </button></li>
+                            <li><button class="index-row" data-open-subject="circuits">
+                                <span class="index-num">03</span><span class="thumb circuits" aria-hidden="true"></span>
+                                <span class="index-text"><strong>Circuitos elétricos</strong><small>Resistores em série, paralelo e misto, com corrente e tensão em cada um.</small></span>
+                            </button></li>
+                            <li><button class="index-row" data-open-subject="magnetism">
+                                <span class="index-num">04</span><span class="thumb magnetism" aria-hidden="true"></span>
+                                <span class="index-text"><strong>Magnetismo</strong><small>Uma carga entrando num campo magnético: a força e o raio da trajetória.</small></span>
+                            </button></li>
+                            <li><button class="index-row" data-open-subject="induction">
+                                <span class="index-num">05</span><span class="thumb induction" aria-hidden="true"></span>
+                                <span class="index-text"><strong>Indução eletromagnética</strong><small>Fluxo magnético, lei de Faraday e Lenz. Resumo e exercícios, sem simulador.</small></span>
+                            </button></li>
+                        </ol>
+                    </section>
 
-                    <div class="module-grid">
+                    <div class="home-columns">
+                        <section class="home-index" aria-labelledby="index-study">
+                            <h3 id="index-study">Estudo</h3>
+                            <ul class="index-list compact">
+                                <li><button class="index-row" data-go="exercises"><span class="index-text"><strong>Exercícios</strong><small>Questões geradas na hora, com dica e resolução.</small></span></button></li>
+                                <li><button class="index-row" data-go="enem"><span class="index-text"><strong>Simulados ENEM</strong><small>Três provas de 10 questões, com tempo e correção.</small></span></button></li>
+                                <li><button class="index-row" data-go="flashcards"><span class="index-text"><strong>Flashcards</strong><small>Revisão rápida de conceitos e fórmulas.</small></span></button></li>
+                                <li><button class="index-row" data-go="support"><span class="index-text"><strong>Apoio ao estudo</strong><small>Como resolver, matemática básica, gráficos e glossário.</small></span></button></li>
+                                <li><button class="index-row" data-go="everyday"><span class="index-text"><strong>Física no dia a dia</strong><small>Fenômenos de casa e experimentos com material simples.</small></span></button></li>
+                            </ul>
+                        </section>
 
-                        <article class="module-card" data-go="electrostatics">
-                            <div class="module-icon green">±</div>
-                            <span class="module-tag">ELETROSTÁTICA</span>
-                            <h4>Cargas e campo elétrico</h4>
-                            <p>Posicione cargas e veja o campo, o potencial e a força em qualquer ponto.</p>
-                            <div class="module-link">Acessar módulo <span>→</span></div>
-                        </article>
-
-                        <article class="module-card" data-go="capacitors">
-                            <div class="module-icon teal">⫴</div>
-                            <span class="module-tag">ELETROSTÁTICA</span>
-                            <h4>Capacitores</h4>
-                            <p>Altere placas, tensão e dielétrico e compare associações em série e paralelo.</p>
-                            <div class="module-link">Acessar módulo <span>→</span></div>
-                        </article>
-
-                        <article class="module-card" data-go="circuits">
-                            <div class="module-icon blue">ϟ</div>
-                            <span class="module-tag">ELETRICIDADE</span>
-                            <h4>Circuitos elétricos</h4>
-                            <p>Explore circuitos, resistores, corrente elétrica e tensão.</p>
-                            <div class="module-link">Acessar módulo <span>→</span></div>
-                        </article>
-
-                        <article class="module-card" data-go="magnetism">
-                            <div class="module-icon purple">◎</div>
-                            <span class="module-tag">ELETROMAGNETISMO</span>
-                            <h4>Magnetismo</h4>
-                            <p>Investigue forças magnéticas e movimento de partículas.</p>
-                            <div class="module-link">Acessar módulo <span>→</span></div>
-                        </article>
-
-                        <article class="module-card" data-go="exercises">
-                            <div class="module-icon green">✎</div>
-                            <span class="module-tag">PRÁTICA</span>
-                            <h4>Exercícios</h4>
-                            <p>Resolva questões geradas automaticamente e acompanhe seu desempenho.</p>
-                            <div class="module-link">Praticar agora <span>→</span></div>
-                        </article>
-                    </div>
-
-                    <div class="bottom-grid">
-                    <div class="info-card theory-card">
-                        <span class="eyebrow">BASE CIENTÍFICA</span>
-                        <h3>Aprenda a teoria</h3>
-                        <p>
-                            Consulte conceitos, equações físicas e grandezas
-                            utilizadas nas simulações.
-                        </p>
-                        <button class="secondary-button" data-go="theory">
-                            Consultar conteúdo →
-                        </button>
-                    </div>
-
-                    <div class="info-card">
-                        <span class="eyebrow">FERRAMENTA</span>
-                        <h3>Calculadora de fórmulas</h3>
-                        <p>
-                            Escolha uma fórmula e calcule qualquer variável
-                            a partir das outras, com o passo a passo.
-                        </p>
-                        <button class="secondary-button" data-go="calculator">
-                            Abrir calculadora →
-                        </button>
-                    </div>
+                        <section class="home-index" aria-labelledby="index-tools">
+                            <h3 id="index-tools">Ferramentas</h3>
+                            <ul class="index-list compact">
+                                <li><button class="index-row" data-go="calculator"><span class="index-text"><strong>Calculadora de fórmulas</strong><small>Calcule qualquer variável a partir das outras.</small></span></button></li>
+                            </ul>
+                        </section>
                     </div>
             </section>
 
@@ -349,7 +303,6 @@
 <section class="page" id="circuits">
 
     <div class="page-heading">
-        <span class="eyebrow">MÓDULO 01 · ELETRICIDADE</span>
         <h2>Simulador de circuitos</h2>
         <p>Monte circuitos elétricos, altere os parâmetros e observe os resultados.</p>
     </div>
@@ -358,13 +311,8 @@
 
         <div class="panel-heading">
             <div>
-                <span class="eyebrow">CONFIGURAÇÃO</span>
                 <h3>Tipo de circuito</h3>
             </div>
-            <span class="live-label">
-                <span class="status-indicator"></span>
-                Simulação ativa
-            </span>
         </div>
 
         <div class="circuit-types">
@@ -394,7 +342,6 @@
 
             <div class="panel-heading">
                 <div>
-                    <span class="eyebrow">REPRESENTAÇÃO VISUAL</span>
                     <h3>Diagrama elétrico</h3>
                 </div>
 
@@ -413,7 +360,6 @@
         <div class="simulator-panel controls-panel">
             <div class="panel-heading">
                 <div>
-                    <span class="eyebrow">PARÂMETROS</span>
                     <h3>Configurar simulação</h3>
                 </div>
             </div>
@@ -521,7 +467,6 @@
 <div class="results-section">
     <div class="section-heading">
         <div>
-            <span class="eyebrow">ANÁLISE ELÉTRICA</span>
             <h3>Resultados da simulação</h3>
             <p>Os valores são atualizados automaticamente.</p>
         </div>
@@ -557,7 +502,6 @@
 <div class="simulator-panel details-panel">
     <div class="panel-heading">
         <div>
-            <span class="eyebrow">DADOS DOS COMPONENTES</span>
             <h3>Análise dos resistores</h3>
         </div>
     </div>
@@ -579,7 +523,6 @@
 </div>
 
 <div class="simulator-panel explanation-panel">
-    <span class="eyebrow">FUNDAMENTAÇÃO FÍSICA</span>
     <h3>Como os cálculos são realizados?</h3>
 
     <div class="formula-grid">
@@ -613,7 +556,6 @@
         <!-- Módulo 02: Magnetismo -->
         <section id="magnetism" class="page">
     <div class="page-heading">
-        <span class="eyebrow">MÓDULO 02 · ELETROMAGNETISMO</span>
         <h1>Magnetismo</h1>
         <p>Explore a interação entre partículas carregadas e campos magnéticos.</p>
     </div>
@@ -796,7 +738,6 @@
 <!-- Módulo 04: Eletrostática -->
 <section class="page" id="electrostatics">
     <div class="page-heading">
-        <span class="eyebrow">MÓDULO 04 · ELETROSTÁTICA</span>
         <h2>Cargas, campo e potencial elétrico</h2>
         <p>Coloque duas cargas puntiformes, escolha um ponto P e veja o campo elétrico, o potencial e a força. Você também pode arrastar o ponto P direto na figura.</p>
     </div>
@@ -928,7 +869,6 @@
 <!-- Módulo 05: Capacitores -->
 <section class="page" id="capacitors">
     <div class="page-heading">
-        <span class="eyebrow">MÓDULO 05 · ELETROSTÁTICA</span>
         <h2>Capacitores e dielétricos</h2>
         <p>Veja como área, distância, tensão e dielétrico mudam a capacitância, a carga e a energia armazenada. Depois, compare as associações em série e em paralelo.</p>
     </div>
@@ -1116,7 +1056,6 @@
 <!-- Calculadora de fórmulas -->
 <section class="page" id="calculator">
     <div class="page-heading">
-        <span class="eyebrow">FERRAMENTA · CÁLCULO</span>
         <h2>Calculadora de fórmulas</h2>
         <p>Escolha uma fórmula, selecione a grandeza que deseja calcular e preencha as demais. Aceita vírgula ou ponto e notação científica (ex.: 1,6e-19).</p>
     </div>
@@ -1125,7 +1064,6 @@
         <aside class="simulator-panel calc-sidebar">
             <div class="panel-heading">
                 <div>
-                    <span class="eyebrow">BIBLIOTECA</span>
                     <h3>Fórmulas</h3>
                 </div>
             </div>
@@ -1136,7 +1074,6 @@
             <div class="simulator-panel">
                 <div class="panel-heading">
                     <div>
-                        <span class="eyebrow">FÓRMULA SELECIONADA</span>
                         <h3 id="calc-formula-title">—</h3>
                     </div>
                     <span class="diagram-badge" id="calc-formula-expr">—</span>
@@ -1164,7 +1101,6 @@
                 <div class="simulator-panel calc-history-panel">
                     <div class="panel-heading">
                         <div>
-                            <span class="eyebrow">REGISTRO</span>
                             <h3>Histórico</h3>
                         </div>
                         <button class="text-button" id="calc-clear-history">Limpar</button>
@@ -1179,14 +1115,13 @@
 <!-- Exercícios -->
 <section class="page" id="exercises">
     <div class="page-heading">
-        <span class="eyebrow">PRÁTICA · AUTOAVALIAÇÃO</span>
         <h2>Exercícios</h2>
         <p>Questões numéricas com valores sorteados a cada rodada, mais questões conceituais. Seu desempenho fica salvo neste navegador.</p>
     </div>
 
     <details class="simulator-panel builder" id="exercise-builder">
         <summary>
-            <span class="builder-title">📝 Montar simulado ou lista</span>
+            <span class="builder-title">Montar simulado ou lista</span>
             <span class="builder-hint">Escolha os assuntos, a quantidade e o tempo. No fim sai a nota e a correção; também dá para imprimir.</span>
         </summary>
         <div class="builder-body">
@@ -1248,7 +1183,7 @@
             <div class="exercise-feedback" id="exercise-feedback" hidden></div>
 
             <div class="exercise-actions">
-                <button class="text-button" id="exercise-hint">💡 Ver dica</button>
+                <button class="text-button" id="exercise-hint">Ver dica</button>
                 <div class="exercise-actions-right">
                     <button class="secondary-button" id="exercise-next">Pular / próxima →</button>
                     <button class="primary-button" id="exercise-check">Verificar <span>✓</span></button>
@@ -1260,7 +1195,6 @@
             <div class="simulator-panel">
                 <div class="panel-heading">
                     <div>
-                        <span class="eyebrow">DESEMPENHO</span>
                         <h3>Suas estatísticas</h3>
                     </div>
                 </div>
@@ -1272,7 +1206,7 @@
                     <div class="stat"><strong id="stat-streak">0</strong><span>Sequência atual</span></div>
                 </div>
 
-                <div class="stat-best">🏆 Melhor sequência: <strong id="stat-best">0</strong></div>
+                <div class="stat-best">Melhor sequência: <strong id="stat-best">0</strong></div>
 
                 <div class="control-divider"></div>
 
@@ -1288,7 +1222,6 @@
 <!-- Simulados no estilo ENEM -->
 <section class="page" id="enem">
     <div class="page-heading">
-        <span class="eyebrow">ENSINO MÉDIO · VESTIBULAR</span>
         <h2>Simulados no estilo ENEM</h2>
         <p>Simulados de física com cronômetro, nota no final e resolução comentada de cada questão.</p>
     </div>
@@ -1305,7 +1238,6 @@
 <!-- Flashcards -->
 <section class="page" id="flashcards">
     <div class="page-heading">
-        <span class="eyebrow">REVISÃO RÁPIDA</span>
         <h2>Flashcards</h2>
         <p>Leia a pergunta, pense na resposta e vire o cartão. Marque o que você já sabe: o site lembra neste navegador.</p>
     </div>
@@ -1322,17 +1254,16 @@
 <!-- Apoio ao estudo -->
 <section class="page" id="support">
     <div class="page-heading">
-        <span class="eyebrow">BASE PARA A FÍSICA</span>
         <h2>Apoio ao estudo</h2>
         <p>O método para resolver questões, a matemática que a física usa, leitura de gráficos, palavras que enganam e como os assuntos se conectam.</p>
     </div>
 
     <div class="theory-tabs support-tabs" id="support-tabs" role="tablist" aria-label="Partes do apoio ao estudo">
-        <button class="theory-tab" type="button" role="tab" data-tab="method">🧭 Como resolver</button>
-        <button class="theory-tab" type="button" role="tab" data-tab="math">➗ Matemática básica</button>
-        <button class="theory-tab" type="button" role="tab" data-tab="graphs">📈 Gráficos</button>
-        <button class="theory-tab" type="button" role="tab" data-tab="glossary">💬 Palavras que enganam</button>
-        <button class="theory-tab" type="button" role="tab" data-tab="map">🗺 Mapa dos assuntos</button>
+        <button class="theory-tab" type="button" role="tab" data-tab="method">Como resolver</button>
+        <button class="theory-tab" type="button" role="tab" data-tab="math">Matemática básica</button>
+        <button class="theory-tab" type="button" role="tab" data-tab="graphs">Gráficos</button>
+        <button class="theory-tab" type="button" role="tab" data-tab="glossary">Palavras que enganam</button>
+        <button class="theory-tab" type="button" role="tab" data-tab="map">Mapa dos assuntos</button>
     </div>
     <div class="support-content" id="support-content" role="tabpanel"></div>
 </section>
@@ -1340,15 +1271,14 @@
 <!-- Física no dia a dia -->
 <section class="page" id="everyday">
     <div class="page-heading">
-        <span class="eyebrow">FÍSICA NA PRÁTICA</span>
         <h2>Física no dia a dia</h2>
         <p>Explicações curtas de fenômenos do cotidiano e experimentos para fazer em casa com materiais simples.</p>
     </div>
 
     <div class="theory-filters everyday-filters" id="everyday-filters">
         <button class="theory-filter active" type="button" data-kind="all">Todos</button>
-        <button class="theory-filter" type="button" data-kind="phenomenon">💡 Fenômenos</button>
-        <button class="theory-filter" type="button" data-kind="experiment">🧪 Experimentos caseiros</button>
+        <button class="theory-filter" type="button" data-kind="phenomenon">Fenômenos</button>
+        <button class="theory-filter" type="button" data-kind="experiment">Experimentos caseiros</button>
     </div>
     <div class="everyday-list" id="everyday-list"></div>
 </section>
@@ -1356,7 +1286,6 @@
 <!-- Referencial teórico -->
 <section class="page" id="theory">
     <div class="page-heading">
-        <span class="eyebrow">BASE CIENTÍFICA</span>
         <h2>Referencial teórico</h2>
         <p>Estude cada matéria pelos resumos ou consulte os conceitos, equações e grandezas usados nas simulações.</p>
     </div>
@@ -1364,10 +1293,10 @@
     <!-- Abas: resumos por matéria (para estudar) e fichas (para consultar) -->
     <div class="theory-tabs" role="tablist" aria-label="Modo do referencial teórico">
         <button class="theory-tab active" type="button" role="tab" id="theory-tab-summaries" aria-selected="true" aria-controls="theory-summaries-view" data-view="summaries">
-            <span aria-hidden="true">📖</span> Resumos por matéria
+            Resumos por matéria
         </button>
         <button class="theory-tab" type="button" role="tab" id="theory-tab-cards" aria-selected="false" aria-controls="theory-cards-view" data-view="cards">
-            <span aria-hidden="true">🗂</span> Fichas de consulta
+            Fichas de consulta
         </button>
     </div>
 
@@ -1408,7 +1337,6 @@
     <div class="simulator-panel details-panel">
         <div class="panel-heading">
             <div>
-                <span class="eyebrow">REFERÊNCIA RÁPIDA</span>
                 <h3>Constantes físicas</h3>
             </div>
         </div>
@@ -1436,7 +1364,6 @@
     <div class="simulator-panel details-panel">
         <div class="panel-heading">
             <div>
-                <span class="eyebrow">SISTEMA INTERNACIONAL</span>
                 <h3>Prefixos do SI</h3>
             </div>
         </div>
@@ -1463,7 +1390,6 @@
     <div class="simulator-panel details-panel">
         <div class="panel-heading">
             <div>
-                <span class="eyebrow">SISTEMA INTERNACIONAL</span>
                 <h3>Grandezas e unidades</h3>
             </div>
         </div>

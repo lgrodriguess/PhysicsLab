@@ -86,11 +86,10 @@ document.addEventListener("DOMContentLoaded", () => {
         bar.innerHTML = `
             <div class="learn-bar-head">
                 <div>
-                    <span class="eyebrow">CENÁRIOS PRONTOS</span>
-                    <p>Escolha uma situação para montar a simulação com um clique.</p>
+                    <p><strong>Cenários prontos.</strong> Escolha uma situação para montar a simulação com um clique.</p>
                 </div>
                 <button class="guide-button" type="button" data-guide="${pageId}">
-                    <span aria-hidden="true">📘</span> Guia de estudo
+                    Guia de estudo
                 </button>
             </div>
             <div class="scenario-chips">
@@ -161,7 +160,6 @@ document.addEventListener("DOMContentLoaded", () => {
         drawer.innerHTML = `
             <header class="guide-header">
                 <div>
-                    <span class="eyebrow">GUIA DE ESTUDO</span>
                     <h2 id="guide-title">${escapeHTML(guide.title)}</h2>
                 </div>
                 <button class="guide-close" type="button" aria-label="Fechar guia">✕</button>
@@ -169,12 +167,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             <div class="guide-body">
                 <section class="guide-section">
-                    <h3>🎯 O que você vai aprender</h3>
+                    <h3>O que você vai aprender</h3>
                     ${list(guide.goals)}
                 </section>
 
                 <section class="guide-section">
-                    <h3>🧪 Explore passo a passo</h3>
+                    <h3>Explore passo a passo</h3>
                     <p class="guide-hint">Antes de cada passo, tente <strong>prever</strong> o que vai acontecer. Depois <strong>observe</strong> e tente <strong>explicar</strong>.</p>
                     <ol class="guide-steps">
                         ${guide.scenarios.map(s => `
@@ -189,7 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </section>
 
                 <section class="guide-section">
-                    <h3>💬 Pense e responda</h3>
+                    <h3>Pense e responda</h3>
                     <div class="guide-questions">
                         ${guide.questions.map(item => `
                             <details class="guide-question">
@@ -200,12 +198,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 </section>
 
                 <section class="guide-section">
-                    <h3>⚠️ Erros comuns</h3>
+                    <h3>Erros comuns</h3>
                     ${list(guide.mistakes)}
                 </section>
 
                 <details class="guide-section guide-teacher">
-                    <summary><h3>👩‍🏫 Dicas para o professor</h3></summary>
+                    <summary><h3>Dicas para o professor</h3></summary>
                     ${list(guide.teacher)}
                 </details>
             </div>
@@ -264,7 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Trocar de página fecha o guia
     window.addEventListener("popstate", closeGuide);
     document.addEventListener("click", event => {
-        if (event.target.closest(".nav-item[data-page]")) closeGuide();
+        if (event.target.closest(".nav-item[data-page], .nav-subject button")) closeGuide();
     });
 
     // ------------------------------------------------------------------

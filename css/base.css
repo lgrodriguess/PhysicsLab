@@ -3,7 +3,7 @@
     --primary: #2563eb;
     --primary-dark: #1d4ed8;
     --primary-light: #eff6ff;
-    --background: #f5f7fb;
+    --background: #fbfcfe;
     --surface: #ffffff;
     --border: #e8edf4;
     --text: #172033;
@@ -14,6 +14,13 @@
     --orange: #e58a32;
     --teal: #0e9aa7;
     --sidebar-width: 255px;
+
+    /* Caderno de laboratório: papel quadriculado, tinta azul, títulos em serif */
+    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-title: 'Source Serif 4', Georgia, serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --grid: #e4ebf6;
+    --rule: #c9d6ea;
 
     /* Tons de apoio (o modo escuro troca só estas variáveis) */
     --surface-2: #f8fafc;
@@ -59,19 +66,16 @@
         --warn-border: #6b5418;
         --warn-text: #fcd34d;
         --dots: #243049;
+        --grid: #1a2336;
+        --rule: #2f3d59;
     }
 
     /* Os desenhos dos simuladores são feitos para fundo claro: viram um "quadro" claro */
-    :root[data-theme="dark"] .page svg[role="img"]:not(.atom) {
+    :root[data-theme="dark"] .page svg[role="img"]:not(.home-figure svg) {
         background: #f4f7fc;
-        border-radius: 10px;
+        border-radius: 6px;
     }
 
-    /* Ícones coloridos com fundo pastel ficam mais discretos */
-    :root[data-theme="dark"] .module-icon,
-    :root[data-theme="dark"] .summary-choice-icon {
-        background: var(--surface-3) !important;
-    }
 }
 
 /* Texto maior (botão "A+" no topo) */
@@ -86,10 +90,21 @@ body.large-text .page-container {
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
     background: var(--background);
     color: var(--text);
     min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-title);
+    font-weight: 600;
+    letter-spacing: -0.2px;
+}
+
+/* Números de leitura (resultados, cronômetro) em fonte de instrumento */
+.result-card strong, .sheet-clock, .calc-result, kbd {
+    font-family: var(--font-mono);
 }
 
 button {

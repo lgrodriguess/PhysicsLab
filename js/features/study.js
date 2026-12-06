@@ -23,8 +23,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const b = best[s.id];
             return `
                 <article class="enem-card">
-                    <span class="eyebrow">${s.questions.length} QUESTÕES · ${s.questions.length * ENEM.minutesPerQuestion} MIN</span>
                     <h3>${esc(s.title)}</h3>
+                    <p class="enem-meta">${s.questions.length} questões · ${s.questions.length * ENEM.minutesPerQuestion} min</p>
                     <p>${esc(s.theme)}</p>
                     <p class="enem-topics">${[...new Set(s.questions.map(q => q.topic))].map(esc).join(" · ")}</p>
                     <div class="enem-card-foot">
@@ -56,7 +56,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 source: "Questão autoral no estilo ENEM (PhysicsLab)."
             })), {
                 title: `${simulado.title}: ${simulado.theme}`,
-                subtitle: "SIMULADO NO ESTILO ENEM",
                 minutes: simulado.questions.length * ENEM.minutesPerQuestion,
                 onFinish({ score, total }) {
                     const best = bestStore.load();
@@ -114,13 +113,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 `Você já sabe ${knownCount} de ${total.length} cartões${area === "all" ? "" : ` de ${area}`}.`;
 
             if (!queue.length) {
-                flashBox.innerHTML = `<div class="flashcard done"><p>${onlyReview ? "🎉 Nada para revisar aqui! Você marcou todos como \"sabia\"." : "Nenhum cartão neste filtro."}</p></div>`;
+                flashBox.innerHTML = `<div class="flashcard done"><p>${onlyReview ? "Nada para revisar aqui! Você marcou todos como \"sabia\"." : "Nenhum cartão neste filtro."}</p></div>`;
                 return;
             }
             if (index >= queue.length) {
                 flashBox.innerHTML = `
                     <div class="flashcard done">
-                        <p>🎉 Fim do baralho!</p>
+                        <p>Fim do baralho!</p>
                         <button class="primary-button" type="button" data-flash="restart">Embaralhar e recomeçar</button>
                     </div>`;
                 return;
@@ -266,7 +265,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <h4>${name(selected)}</h4>
                         <p><span class="map-key needed"></span><strong>Estude antes:</strong> ${sel.needs.length ? sel.needs.map(name).join(", ") : "é um ponto de partida."}</p>
                         <p><span class="map-key next"></span><strong>É base para:</strong> ${dependents(selected).map(name).join(", ") || "fecha esta trilha."}</p>
-                        ${sel.page ? `<button class="summary-action" type="button" data-go="${sel.page}">⚗ Abrir o simulador deste assunto</button>` : ""}
+                        ${sel.page ? `<button class="summary-action" type="button" data-go="${sel.page}">Abrir o simulador deste assunto</button>` : ""}
                     </div>` : ""}`;
         }
 
@@ -288,7 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <h4>${esc(topic.title)}</h4>
                             <p class="support-why">${esc(topic.why)}</p>
                             <ul>${topic.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
-                            <div class="support-practice"><span class="eyebrow">TESTE RÁPIDO</span>${quickQuiz(topic.practice)}</div>
+                            <div class="support-practice"><strong class="support-practice-title">Teste rápido</strong>${quickQuiz(topic.practice)}</div>
                         </article>`).join("")}
                 </div>`,
 
@@ -334,7 +333,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         support.addEventListener("click", event => {
             const topic = event.target.closest(".map-topic");
-            if (topic) support.innerHTML = mapHTML(topic.dataset.topic);
+            // Clicar de novo no assunto já escolhido desmarca
+            if (topic) support.innerHTML = mapHTML(topic.classList.contains("selected") ? null : topic.dataset.topic);
         });
 
         showTab(tabPref.load());
@@ -351,14 +351,14 @@ document.addEventListener("DOMContentLoaded", () => {
         function draw() {
             everyday.innerHTML = STUDY.everyday.filter(item => kind === "all" || item.kind === kind).map(item => `
                 <article class="everyday-card ${item.kind}">
-                    <span class="theory-area ${item.kind === "experiment" ? "green" : "blue"}">${item.kind === "experiment" ? "🧪 Experimento" : "💡 Fenômeno"} · ${esc(item.area)}</span>
+                    <span class="theory-area ${item.kind === "experiment" ? "green" : "blue"}">${item.kind === "experiment" ? "Experimento" : "Fenômeno"} · ${esc(item.area)}</span>
                     <h3>${esc(item.title)}</h3>
                     ${item.kind === "experiment" ? `
                         <h4>Material</h4>
                         <ul>${item.materials.map(m => `<li>${esc(m)}</li>`).join("")}</ul>
                         <h4>Como fazer</h4>
                         <ol>${item.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
-                        ${item.safety ? `<p class="everyday-safety">⚠️ ${esc(item.safety)}</p>` : ""}
+                        ${item.safety ? `<p class="everyday-safety">${esc(item.safety)}</p>` : ""}
                         <details class="guide-question">
                             <summary>Por que acontece?</summary>
                             <p>${esc(item.explanation)}</p>

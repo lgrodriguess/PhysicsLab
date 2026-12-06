@@ -15,9 +15,9 @@
     background: var(--surface);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 9px;
+    border-radius: 6px;
     padding: 8px 12px;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     transition: 0.2s;
 }
@@ -48,7 +48,7 @@
 .learn-bar {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 8px;
     padding: 18px 20px;
     margin-bottom: 24px;
     scroll-margin-top: 20px;
@@ -63,7 +63,7 @@
 }
 
 .learn-bar-head p {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-secondary);
     margin-top: 4px;
 }
@@ -74,9 +74,9 @@
     gap: 7px;
     background: var(--primary);
     color: white;
-    border-radius: 9px;
+    border-radius: 6px;
     padding: 9px 14px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     white-space: nowrap;
     transition: 0.2s;
@@ -101,7 +101,7 @@
     border: 1px solid var(--border-strong);
     border-radius: 999px;
     padding: 7px 14px 7px 7px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     transition: 0.2s;
 }
@@ -125,14 +125,14 @@
     border-radius: 50%;
     background: var(--surface);
     color: var(--primary);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 800;
 }
 
 .scenario-observe {
     margin-top: 14px;
     padding: 12px 14px;
-    border-left: 4px solid var(--green);
+    border: 1px solid var(--success-border);
     background: var(--success-bg);
     border-radius: 8px;
     font-size: 13px;
@@ -248,7 +248,7 @@
     gap: 12px;
     align-items: flex-start;
     background: var(--background);
-    border-radius: 10px;
+    border-radius: 6px;
     padding: 12px;
 }
 
@@ -260,7 +260,7 @@
     border-radius: 50%;
     background: var(--primary);
     color: white;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
     display: flex;
     align-items: center;
@@ -287,7 +287,7 @@
     border: 1px solid var(--primary);
     border-radius: 8px;
     padding: 6px 11px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -303,7 +303,7 @@
 
 .guide-question {
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 6px;
     padding: 11px 14px;
 }
 
@@ -317,7 +317,7 @@
 .guide-question summary::after {
     content: " Mostrar resposta";
     color: var(--primary);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
 }
 
@@ -363,9 +363,9 @@ body.guide-open {
     gap: 7px;
     background: var(--primary);
     color: white;
-    border-radius: 9px;
+    border-radius: 6px;
     padding: 8px 14px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     min-width: 118px;
     justify-content: center;
@@ -379,7 +379,7 @@ body.guide-open {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-secondary);
 }
 
@@ -389,7 +389,7 @@ body.guide-open {
     border: 1px solid var(--border);
     border-radius: 7px;
     padding: 6px 9px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -400,7 +400,7 @@ body.guide-open {
 }
 
 .playback-hint {
-    font-size: 11px;
+    font-size: 13px;
     color: var(--text-light);
 }
 
@@ -416,9 +416,8 @@ body.projector {
 body.projector .brand-text,
 body.projector .section-label,
 body.projector .nav-item span:not(.nav-icon),
-body.projector .sidebar-footer span:not(.status-indicator),
-body.projector .system-status,
-body.projector .profile-icon {
+body.projector .nav-subject.open .nav-sub,
+body.projector .sidebar-footer span {
     display: none;
 }
 

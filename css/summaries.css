@@ -6,7 +6,7 @@
     gap: 4px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 4px;
     margin-bottom: 20px;
 }
@@ -17,9 +17,9 @@
     gap: 7px;
     background: transparent;
     color: var(--text-secondary);
-    border-radius: 9px;
+    border-radius: 6px;
     padding: 9px 16px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     transition: 0.2s;
 }
@@ -54,9 +54,9 @@
     gap: 10px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 12px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--text);
     text-align: left;
@@ -71,7 +71,7 @@
     flex-shrink: 0;
     width: 32px;
     height: 32px;
-    border-radius: 9px;
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -93,7 +93,7 @@
 .summary-article {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 15px;
+    border-radius: 8px;
     padding: 28px 30px;
     margin-bottom: 24px;
 }
@@ -131,9 +131,9 @@
     background: var(--surface);
     color: var(--primary);
     border: 1px solid var(--border);
-    border-radius: 9px;
+    border-radius: 6px;
     padding: 8px 14px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     text-align: left;
     transition: 0.2s;
@@ -163,7 +163,7 @@
 }
 
 .summary-note {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-secondary);
     margin: 10px 0;
 }
@@ -181,7 +181,7 @@
     counter-increment: map;
     position: relative;
     background: var(--background);
-    border-radius: 11px;
+    border-radius: 6px;
     padding: 14px 14px 14px;
     display: flex;
     flex-direction: column;
@@ -195,7 +195,7 @@
     border-radius: 50%;
     background: var(--primary);
     color: white;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
     display: flex;
     align-items: center;
@@ -217,7 +217,7 @@
 }
 
 .summary-map span {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.55;
     color: var(--text-secondary);
 }
@@ -231,8 +231,7 @@
 
 .summary-idea {
     border: 1px solid var(--border);
-    border-left: 4px solid var(--primary);
-    border-radius: 10px;
+    border-radius: 6px;
     padding: 14px 16px;
 }
 
@@ -251,7 +250,7 @@
 .summary-formulas {
     width: 100%;
     border-collapse: collapse;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .summary-formulas th,
@@ -263,7 +262,7 @@
 }
 
 .summary-formulas thead th {
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--text-light);

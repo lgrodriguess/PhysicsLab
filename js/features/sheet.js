@@ -26,7 +26,7 @@ window.PhysicsLabSheet = (() => {
         return `${window.PhysicsLabExerciseBank.fmt(q.answer, 3)} ${q.unit}`;
     }
 
-    // container: onde desenhar; options: { title, subtitle, minutes, onFinish(result), onClose }
+    // container: onde desenhar; options: { title, subtitle (vai na linha de informações), minutes, onFinish(result), onClose }
     function render(container, questions, options = {}) {
         const { parseNumber } = window.PhysicsUtils;
         const limit = options.minutes ? options.minutes * 60 : 0;
@@ -37,13 +37,12 @@ window.PhysicsLabSheet = (() => {
             <article class="sheet">
                 <header class="sheet-header">
                     <div>
-                        <span class="eyebrow">${esc(options.subtitle || "LISTA DE QUESTÕES")}</span>
                         <h3>${esc(options.title || "Simulado")}</h3>
-                        <p class="sheet-info">${questions.length} questões${limit ? ` · ${options.minutes} minutos` : ""}</p>
+                        <p class="sheet-info">${questions.length} questões${limit ? ` · ${options.minutes} minutos` : ""}${options.subtitle ? ` · ${esc(options.subtitle)}` : ""}</p>
                     </div>
                     <div class="sheet-tools">
                         <span class="sheet-clock" aria-live="off" title="Tempo">${limit ? clock(limit) : "00:00"}</span>
-                        <button class="secondary-button" type="button" data-sheet="print">🖨 Imprimir</button>
+                        <button class="secondary-button" type="button" data-sheet="print">Imprimir</button>
                         ${options.onClose ? `<button class="secondary-button" type="button" data-sheet="close">✕ Fechar</button>` : ""}
                     </div>
                 </header>
@@ -148,7 +147,7 @@ window.PhysicsLabSheet = (() => {
             const pct = Math.round(score / questions.length * 100);
             const result = sheet.querySelector(".sheet-result");
             result.innerHTML = `
-                <strong>${timeUp ? "⏰ O tempo acabou! " : ""}Você acertou ${score} de ${questions.length} (${pct}%)</strong>
+                <strong>${timeUp ? "O tempo acabou! " : ""}Você acertou ${score} de ${questions.length} (${pct}%)</strong>
                 <span>Tempo usado: ${clock(elapsed)}. Confira a correção de cada questão abaixo do enunciado.</span>`;
             result.className = `sheet-result ${pct >= 70 ? "good" : pct >= 40 ? "ok" : "low"}`;
             result.hidden = false;

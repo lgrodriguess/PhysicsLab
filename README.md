@@ -130,7 +130,7 @@ npx serve .
 
 Depois acesse `http://localhost:8000`.
 
-> A fonte **Inter** é carregada do Google Fonts e fica salva para uso offline depois do primeiro acesso.
+> As fontes (**Source Serif 4** nos títulos, **IBM Plex Sans** no texto e **IBM Plex Mono** nos números) são carregadas do Google Fonts e fica salva para uso offline depois do primeiro acesso.
 >
 > O modo offline só funciona pelo servidor (opção 2) ou publicado na web. Abrindo o arquivo direto, todo o resto funciona normalmente. Ao alterar arquivos do site, aumente `CACHE_VERSION` no `sw.js`.
 
@@ -167,7 +167,7 @@ PhysicsLab/
 ├── css/
 │   ├── base.css            # Variáveis de cor e medidas
 │   ├── layout.css          # Menu lateral, barra do topo e páginas
-│   ├── home.css            # Página inicial, átomo animado e rodapé
+│   ├── home.css            # Página inicial (índice em forma de caderno) e rodapé
 │   ├── responsive.css      # Ajustes para celular e tablet
 │   ├── simulators.css      # Circuitos, magnetismo e layout dos simuladores
 │   ├── calculator.css      # Calculadora
@@ -262,7 +262,7 @@ PhysicsLab/
 - **HTML5** (estrutura e SVG)
 - **CSS3** (layout, tema e responsividade)
 - **JavaScript (ES6+)** puro, sem bibliotecas
-- **Google Fonts:** Inter
+- **Google Fonts:** Source Serif 4, IBM Plex Sans e IBM Plex Mono
 
 ---
 

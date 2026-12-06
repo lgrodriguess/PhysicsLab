@@ -11,7 +11,7 @@
 
 kbd {
     font-family: inherit;
-    font-size: 11px;
+    font-size: 13px;
     background: var(--surface-3);
     border: 1px solid var(--border);
     border-radius: 5px;
@@ -42,7 +42,7 @@ kbd {
 }
 
 .builder-hint {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-secondary);
 }
 
@@ -65,7 +65,7 @@ kbd {
 .builder-field legend,
 .builder-field > span {
     width: 100%;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--text-secondary);
     margin-bottom: 6px;
@@ -93,7 +93,7 @@ label.builder-field {
 .builder-error {
     width: 100%;
     color: var(--danger-text);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -101,7 +101,7 @@ label.builder-field {
 .sheet {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 15px;
+    border-radius: 8px;
     padding: 26px 28px;
     margin-bottom: 24px;
 }
@@ -122,7 +122,7 @@ label.builder-field {
 }
 
 .sheet-info {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-secondary);
 }
 
@@ -139,7 +139,7 @@ label.builder-field {
     font-size: 18px;
     background: var(--primary-light);
     color: var(--primary-text);
-    border-radius: 9px;
+    border-radius: 6px;
     padding: 7px 12px;
 }
 
@@ -157,7 +157,7 @@ label.builder-field {
 
 .sheet-question {
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 18px;
     break-inside: avoid;
 }
@@ -174,7 +174,7 @@ label.builder-field {
     display: flex;
     gap: 10px;
     align-items: baseline;
-    font-size: 12px;
+    font-size: 14px;
     margin-bottom: 8px;
 }
 
@@ -200,7 +200,7 @@ label.builder-field {
     align-items: flex-start;
     gap: 10px;
     border: 1px solid var(--border);
-    border-radius: 9px;
+    border-radius: 6px;
     padding: 10px 12px;
     font-size: 13px;
     line-height: 1.5;
@@ -238,7 +238,7 @@ label.builder-field {
     height: 22px;
     border-radius: 50%;
     background: var(--surface-3);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 800;
     display: flex;
     align-items: center;
@@ -284,7 +284,7 @@ label.builder-field {
 .sheet-review {
     margin-top: 12px;
     padding: 12px 14px;
-    border-radius: 9px;
+    border-radius: 6px;
     background: var(--surface-2);
     font-size: 13px;
     line-height: 1.6;
@@ -296,7 +296,7 @@ label.builder-field {
 }
 
 .sheet-source {
-    font-size: 11px;
+    font-size: 13px;
     color: var(--text-secondary);
 }
 
@@ -304,7 +304,7 @@ label.builder-field {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 16px 18px;
     margin-bottom: 14px;
     font-size: 13px;
@@ -344,10 +344,10 @@ label.builder-field {
 
 .quick-feedback {
     margin-top: 8px;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.6;
     background: var(--surface-2);
-    border-radius: 9px;
+    border-radius: 6px;
     padding: 10px 12px;
 }
 
@@ -356,7 +356,7 @@ label.builder-field {
     display: flex;
     align-items: center;
     gap: 14px;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-secondary);
     margin-bottom: 10px;
 }
@@ -390,7 +390,7 @@ label.builder-field {
     border-radius: 50%;
     background: var(--green);
     color: white;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 800;
     display: flex;
     align-items: center;
@@ -408,7 +408,7 @@ label.builder-field {
     background: var(--warn-bg);
     border: 1px solid var(--warn-border);
     color: var(--text);
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 14px 18px;
     font-size: 13px;
     line-height: 1.6;
@@ -429,7 +429,7 @@ label.builder-field {
 .enem-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 8px;
     padding: 20px;
     display: flex;
     flex-direction: column;
@@ -446,7 +446,7 @@ label.builder-field {
 }
 
 .enem-topics {
-    font-size: 11px !important;
+    font-size: 13px !important;
     line-height: 1.6;
 }
 
@@ -457,7 +457,7 @@ label.builder-field {
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 /* ---------------- Flashcards ---------------- */
@@ -471,7 +471,7 @@ label.builder-field {
 }
 
 .flashcards-option {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--text-secondary);
 }
@@ -486,7 +486,7 @@ label.builder-field {
     min-height: 240px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 18px;
+    border-radius: 8px;
     box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
     padding: 26px;
     display: flex;
@@ -511,7 +511,7 @@ label.builder-field {
 }
 
 .flashcard-area {
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.5px;
     color: var(--text-secondary);
@@ -529,7 +529,7 @@ label.builder-field {
 }
 
 .flashcard-hint {
-    font-size: 11px;
+    font-size: 13px;
     color: var(--text-secondary);
 }
 
@@ -564,7 +564,7 @@ label.builder-field {
 .support-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 8px;
     padding: 20px;
 }
 
@@ -574,7 +574,7 @@ label.builder-field {
 }
 
 .support-why {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-secondary);
     margin-bottom: 10px;
 }
@@ -606,7 +606,7 @@ label.builder-field {
     counter-increment: step;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 16px;
 }
 
@@ -640,8 +640,7 @@ label.builder-field {
 .method-example {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-left: 4px solid var(--green);
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 18px 20px;
 }
 
@@ -673,8 +672,8 @@ label.builder-field {
 
 .graph-grid { stroke: var(--border); stroke-width: 1; }
 .graph-axis { stroke: var(--text-secondary); stroke-width: 1.5; }
-.graph-tick { fill: var(--text-secondary); font-size: 11px; }
-.graph-label { fill: var(--text); font-size: 12px; font-weight: 700; }
+.graph-tick { fill: var(--text-secondary); font-size: 13px; }
+.graph-label { fill: var(--text); font-size: 14px; font-weight: 700; }
 .graph-line { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linejoin: round; }
 .graph-point { fill: var(--primary); }
 .graph-area { fill: var(--primary); fill-opacity: 0.15; }
@@ -689,7 +688,7 @@ label.builder-field {
 .glossary-item {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 16px 18px;
 }
 
@@ -706,7 +705,7 @@ label.builder-field {
 
 .glossary-tag {
     display: inline-block;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.4px;
     text-transform: uppercase;
@@ -733,7 +732,7 @@ label.builder-field {
 }
 
 .map-level h4 {
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--text-secondary);
@@ -743,9 +742,9 @@ label.builder-field {
 .map-topic {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 6px;
     padding: 10px 12px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--text);
     text-align: left;
@@ -776,7 +775,7 @@ label.builder-field {
     margin-top: 16px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 16px 18px;
     font-size: 13px;
     line-height: 1.7;
@@ -810,7 +809,7 @@ label.builder-field {
 .everyday-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 8px;
     padding: 20px;
     display: flex;
     flex-direction: column;
@@ -823,7 +822,7 @@ label.builder-field {
 }
 
 .everyday-card h4 {
-    font-size: 12px;
+    font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 0.6px;
     color: var(--text-secondary);

@@ -91,20 +91,19 @@ document.addEventListener("DOMContentLoaded", () => {
         article.innerHTML = `
             <header class="summary-header">
                 <div>
-                    <span class="theory-area ${s.color}">RESUMO DE ESTUDO</span>
                     <h3>${esc(s.title)}</h3>
                     <p>${esc(s.intro)}</p>
                 </div>
                 <div class="summary-actions">
-                    ${document.getElementById(key) ? `<button class="summary-action" type="button" data-go="${key}">⚗ Abrir simulador</button>` : ""}
+                    ${document.getElementById(key) ? `<button class="summary-action" type="button" data-go="${key}">Abrir simulador</button>` : ""}
                     <button class="summary-action" type="button" data-practice="${key}">✎ Fazer exercícios</button>
-                    <button class="summary-action primary" type="button" data-print>🖨 Imprimir / salvar PDF</button>
+                    <button class="summary-action primary" type="button" data-print>Imprimir / salvar PDF</button>
                     <button class="summary-action ${studied.has(key) ? "done" : ""}" type="button" data-studied aria-pressed="${studied.has(key)}">${studied.has(key) ? "✓ Estudado" : "☐ Marcar como estudado"}</button>
                 </div>
             </header>
 
             <section class="summary-section">
-                <h4><span aria-hidden="true">🗺</span> Mapa da matéria</h4>
+                <h4>Mapa da matéria</h4>
                 <ol class="summary-map">
                     ${s.map.map(item => `
                         <li>
@@ -115,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </section>
 
             <section class="summary-section">
-                <h4><span aria-hidden="true">💡</span> Ideias principais</h4>
+                <h4>Ideias principais</h4>
                 <div class="summary-ideas">
                     ${s.ideas.map(idea => `
                         <div class="summary-idea">
@@ -126,7 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </section>
 
             <section class="summary-section">
-                <h4><span aria-hidden="true">📐</span> Formulário</h4>
+                <h4>Formulário</h4>
                 <div class="table-responsive">
                     <table class="summary-formulas">
                         <thead>
@@ -142,14 +141,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             <div class="summary-columns">
                 <section class="summary-section">
-                    <h4><span aria-hidden="true">🧭</span> Como resolver exercícios</h4>
+                    <h4>Como resolver exercícios</h4>
                     <ol class="summary-steps">
                         ${s.method.map(step => `<li>${esc(step)}</li>`).join("")}
                     </ol>
                 </section>
 
                 <section class="summary-section">
-                    <h4><span aria-hidden="true">⚠️</span> Pegadinhas de prova</h4>
+                    <h4>Pegadinhas de prova</h4>
                     <ul class="summary-traps">
                         ${s.traps.map(trap => `<li>${esc(trap)}</li>`).join("")}
                     </ul>
@@ -157,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
 
             <section class="summary-section">
-                <h4><span aria-hidden="true">✅</span> Você sabe…?</h4>
+                <h4>Você sabe…?</h4>
                 <p class="summary-note">Tente responder antes de abrir a resposta.</p>
                 <div class="summary-checklist">
                     ${s.checklist.map(item => `
@@ -170,7 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             ${s.quiz ? `
                 <section class="summary-section summary-quiz">
-                    <h4><span aria-hidden="true">🎯</span> Teste rápido</h4>
+                    <h4>Teste rápido</h4>
                     <p class="summary-note">Responda e veja na hora se acertou.</p>
                     ${s.quiz.map(window.PhysicsLabSheet.quickQuiz).join("")}
                 </section>` : ""}
@@ -189,7 +188,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     picker.addEventListener("click", event => {
         const choice = event.target.closest(".summary-choice");
-        if (choice) selectSubject(choice.dataset.summary);
+        if (!choice) return;
+        selectSubject(choice.dataset.summary);
+        window.PhysicsLabMarkSubject?.(choice.dataset.summary);
     });
 
     // ------------------------------------------------------------------
@@ -228,6 +229,13 @@ document.addEventListener("DOMContentLoaded", () => {
         window.addEventListener("afterprint", restore);
         window.print();
     }
+
+    // Usado pelo menu lateral (Matérias › Resumo)
+    window.PhysicsLabOpenSummary = key => {
+        showView("summaries");
+        selectSubject(key);
+        window.navigateTo("theory");
+    };
 
     selectSubject(subjectPref.load());
     showView(viewPref.load());

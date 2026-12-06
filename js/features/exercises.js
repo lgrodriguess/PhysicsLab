@@ -315,7 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         window.PhysicsLabSheet.render(sheetBox, buildList(topics, count), {
             title: `Simulado de Física III (${count} questões)`,
-            subtitle: topics.map(t => topicNames[t]).join(" · ").toUpperCase(),
+            subtitle: topics.map(t => topicNames[t]).join(", "),
             minutes,
             onClose() {
                 sheetBox.innerHTML = "";

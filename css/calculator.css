@@ -20,7 +20,7 @@
 }
 
 .calc-area-label {
-    font-size: 8px;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 1px;
     color: var(--text-light);
@@ -45,12 +45,12 @@
 }
 
 .calc-formula-item strong {
-    font-size: 11px;
+    font-size: 13px;
     color: var(--text);
 }
 
 .calc-formula-item span {
-    font-size: 10px;
+    font-size: 12px;
     color: var(--text-secondary);
 }
 
@@ -87,7 +87,7 @@
     color: var(--text-secondary);
     border-radius: 999px;
     padding: 8px 13px;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
     transition: 0.2s;
 }
@@ -112,7 +112,7 @@
 .calc-input label,
 .exercise-input > span {
     display: block;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     margin-bottom: 8px;
 }
@@ -148,7 +148,7 @@
     background: var(--surface);
     color: var(--primary);
     font-family: inherit;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     padding: 0 10px;
     min-width: 64px;
@@ -198,7 +198,7 @@
 .calc-step {
     display: flex;
     gap: 11px;
-    font-size: 11px;
+    font-size: 13px;
     color: var(--text-secondary);
     line-height: 1.6;
 }
@@ -209,7 +209,7 @@
     border-radius: 50%;
     background: var(--primary);
     color: white;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -241,14 +241,14 @@
 }
 
 .calc-result .calc-steps strong {
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0;
     color: var(--text);
 }
 
 .calc-hint,
 .calc-note {
-    font-size: 11px;
+    font-size: 13px;
     color: var(--text-secondary);
     line-height: 1.6;
 }
@@ -283,7 +283,7 @@
 }
 
 .calc-history li span {
-    font-size: 10px;
+    font-size: 12px;
     color: var(--text-secondary);
 }
 
@@ -293,7 +293,7 @@
 }
 
 .calc-history .calc-history-empty {
-    font-size: 11px;
+    font-size: 13px;
     color: var(--text-light);
 }
 
