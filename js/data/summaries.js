@@ -1,5 +1,5 @@
 // Resumos de estudo de cada matéria (aba "Resumos" do Referencial teórico).
-// A chave é o id da página do simulador da matéria (<section id="...">).
+// A chave é o tema dos exercícios e o id da página do simulador, quando a matéria tem um.
 //
 // Formato de cada resumo:
 //   title       nome da matéria

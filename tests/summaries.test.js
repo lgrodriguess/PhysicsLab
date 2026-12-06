@@ -9,7 +9,7 @@ const { formulas, summaries } = loadSite();
 const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 const formulaIds = new Set(formulas.map(f => f.id));
 
-test("existe um resumo para cada matéria com simulador", () => {
+test("existe um resumo para cada matéria", () => {
     for (const page of ["electrostatics", "capacitors", "circuits", "magnetism", "induction"]) {
         assert.ok(summaries[page], `falta o resumo de ${page}`);
     }
@@ -17,7 +17,6 @@ test("existe um resumo para cada matéria com simulador", () => {
 
 for (const [page, s] of Object.entries(summaries)) {
     test(`resumo de ${s.title}: tem todas as seções`, () => {
-        assert.ok(html.includes(`id="${page}"`), `a página ${page} não existe`);
         assert.ok(html.includes(`data-topic="${page}"`), `os exercícios não têm o tema ${page}`);
         for (const key of ["title", "icon", "color", "intro"]) {
             assert.ok(typeof s[key] === "string" && s[key].length, `falta ${key}`);

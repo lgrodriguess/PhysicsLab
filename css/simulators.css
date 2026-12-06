@@ -796,17 +796,3 @@
     background: #fef2f2;
 }
 
-
-/* Campo de correntes: as linhas "fluem" no sentido de B */
-.field-line {
-    stroke-dasharray: 9 5;
-    animation: field-flow 1.4s linear infinite;
-}
-
-@keyframes field-flow {
-    to { stroke-dashoffset: -28; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .field-line { animation: none; }
-}

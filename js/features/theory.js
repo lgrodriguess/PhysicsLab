@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
         capacitors: { label: "Capacitores", color: "teal", page: "capacitors" },
         circuits: { label: "Circuitos", color: "blue", page: "circuits" },
         magnetism: { label: "Magnetismo", color: "purple", page: "magnetism" },
-        induction: { label: "Indução", color: "orange", page: "induction" }
+        induction: { label: "Indução", color: "orange", page: null }
     };
 
     // Conteúdo teórico: resumo, fórmulas e uma dica de cada assunto
@@ -426,7 +426,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <article class="theory-topic">
                     <div class="theory-topic-header">
                         <span class="theory-area ${area.color}">${area.label}</span>
-                        <button class="theory-link" data-go="${area.page}">Abrir simulador →</button>
+                        ${area.page ? `<button class="theory-link" data-go="${area.page}">Abrir simulador →</button>` : ""}
                     </div>
                     <h4>${escapeHTML(topic.title)}</h4>
                     <p>${escapeHTML(topic.summary)}</p>

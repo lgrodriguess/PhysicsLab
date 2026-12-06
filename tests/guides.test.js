@@ -6,7 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { loadSite, makeSolver, close } = require("./load");
 
-const { formulas, guides, utils } = loadSite();
+const { formulas, guides } = loadSite();
 const solve = makeSolver(formulas);
 const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 
@@ -112,35 +112,6 @@ test("magnetismo: v paralela a B dá força nula", () => {
     assert.equal(F, 0);
 });
 
-// ---- Indução ----
-function inductionEmf(id) {
-    const v = scenario("induction", id).values;
-    const phi = (B, angle) => solve("flux", "Phi", { B, A: v["induction-area"], theta: angle });
-    const dPhi = phi(v["induction-field-final"], v["induction-angle-final"]) - phi(v["induction-field-initial"], v["induction-angle-initial"]);
-    // A calculadora dá o módulo (ε = N · |ΔΦ| / Δt); o sinal vem da Lei de Lenz: ε = −N · ΔΦ / Δt
-    const magnitude = solve("faraday", "emf", { N: v["induction-turns"], dPhi, dt: v["induction-time"] });
-    return dPhi === 0 ? 0 : -Math.sign(dPhi) * magnitude;
-}
-
-test("indução: FEM quando B aumenta e quando B diminui", () => {
-    const up = inductionEmf("increase");
-    const down = inductionEmf("decrease");
-    assert.ok(close(up, -0.08) && close(down, 0.08), `ε = ${up} e ${down}`);
-    assert.ok(scenario("induction", "increase").observe.includes("−0,08 V"));
-    assert.ok(scenario("induction", "decrease").observe.includes("+0,08 V"));
-});
-
-test("indução: campo constante não gera FEM", () => {
-    assert.equal(inductionEmf("constant"), 0);
-});
-
-test("indução: 10× mais espiras e variação 10× mais rápida dão FEM 10× maior", () => {
-    const base = inductionEmf("increase");
-    assert.ok(close(inductionEmf("more-turns"), 10 * base));
-    assert.ok(close(inductionEmf("faster"), 10 * base));
-    assert.ok(scenario("induction", "more-turns").observe.includes("−0,8 V"));
-});
-
 // ---- Capacitores ----
 test("capacitores: associação do exemplo de aula", () => {
     const s = scenario("capacitors", "assoc");
@@ -159,26 +130,3 @@ test("capacitores: aproximar as placas 4× multiplica C por 4", () => {
     assert.ok(close(C(closer) / C(air), 4));
 });
 
-// ---- Campo de correntes ----
-// Calcula B pelas fórmulas da calculadora (medidas do simulador em cm)
-function fieldB(id) {
-    const v = scenario("fields", id).values;
-    const I = v["field-current"];
-    if (v["field-source"] === "wire") return solve("wire", "B", { I, d: v["field-distance"] / 100 });
-    if (v["field-source"] === "loop") return solve("loop", "B", { N: v["field-turns"], I, R: v["field-radius"] / 100 });
-    return solve("solenoid", "B", { N: v["field-turns"], L: v["field-length"] / 100, I });
-}
-
-test("campo de correntes: o valor de B citado em cada cenário está certo", () => {
-    for (const s of guides.fields.scenarios) {
-        const text = `B = ${utils.formatSI(fieldB(s.id), "T")}`;
-        assert.ok(s.observe.includes(text), `"${s.label}" deveria citar "${text}"`);
-    }
-});
-
-test("campo de correntes: proporções citadas nos textos", () => {
-    assert.ok(close(fieldB("wire-far"), fieldB("wire") / 2));
-    assert.ok(close(fieldB("coil"), 100 * fieldB("loop")));
-    assert.ok(close(fieldB("solenoid-long"), fieldB("solenoid") / 2));
-    assert.ok(close(fieldB("loop") / fieldB("wire"), Math.PI));
-});

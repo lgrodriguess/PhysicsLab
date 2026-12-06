@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <p>${esc(s.intro)}</p>
                 </div>
                 <div class="summary-actions">
-                    <button class="summary-action" type="button" data-go="${key}">⚗ Abrir simulador</button>
+                    ${document.getElementById(key) ? `<button class="summary-action" type="button" data-go="${key}">⚗ Abrir simulador</button>` : ""}
                     <button class="summary-action" type="button" data-practice="${key}">✎ Fazer exercícios</button>
                     <button class="summary-action primary" type="button" data-print>🖨 Imprimir / salvar PDF</button>
                 </div>

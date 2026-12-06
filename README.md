@@ -1,6 +1,6 @@
 # ⚡ PHYSICS LAB
 
-**Laboratório Interativo de Física III**: um laboratório virtual feito em HTML, CSS e JavaScript puro para explorar eletrostática, capacitores, circuitos elétricos, magnetismo e indução eletromagnética com simulações, uma calculadora de fórmulas, exercícios gerados automaticamente e um referencial teórico.
+**Laboratório Interativo de Física III**: um laboratório virtual feito em HTML, CSS e JavaScript puro para explorar eletrostática, capacitores, circuitos elétricos e magnetismo com simulações, estudar indução eletromagnética pelos resumos, uma calculadora de fórmulas, exercícios gerados automaticamente e um referencial teórico.
 
 > Explore a Física. Entenda o universo.
 
@@ -57,18 +57,6 @@ Movimento de uma partícula carregada dentro de um campo magnético.
 - Visualização da trajetória com o campo entrando na tela (⊗)
 - Cálculo da força magnética, do raio da trajetória e da componente perpendicular da velocidade
 - Seção "Entenda o resultado" com a interpretação física
-
-### ⊙ Módulo 06: Campo magnético de correntes
-Campo magnético criado por um fio retilíneo, por uma espira e por um solenoide.
-- Parâmetros: forma do condutor, corrente (A), sentido da corrente, distância ao fio, raio da espira, número de espiras e comprimento do solenoide (cm)
-- Linhas de campo traçadas a partir do campo somado de todos os condutores, animadas no sentido de **B**
-- Valor de B no ponto escolhido, comparação com o campo da Terra e explicação pela regra da mão direita
-
-### ↝ Módulo 03: Indução eletromagnética
-Lei de Faraday-Lenz aplicada a uma espira (ou bobina).
-- Campo inicial e final, área da espira (m²), número de espiras, intervalo de tempo e ângulos inicial e final
-- Visualização da espira dentro do campo
-- Fluxo inicial e final, variação do fluxo e FEM induzida
 
 ### ∑ Calculadora de fórmulas
 Escolha uma fórmula e calcule **qualquer variável** a partir das outras, com passo a passo.
@@ -176,9 +164,7 @@ PhysicsLab/
 │   │   ├── electrostatics.js # Cargas, campo e potencial
 │   │   ├── capacitors.js   # Capacitores e dielétricos
 │   │   ├── circuits.js     # Simulador de circuitos + diagrama SVG
-│   │   ├── magnetism.js    # Partícula em campo magnético
-│   │   ├── induction.js    # Indução eletromagnética
-│   │   └── fields.js       # Campo magnético de fio, espira e solenoide
+│   │   └── magnetism.js    # Partícula em campo magnético
 │   └── features/
 │       ├── calculator.js   # Calculadora de fórmulas
 │       ├── exercises.js    # Tela dos exercícios: sorteio, correção e estatísticas
@@ -209,7 +195,7 @@ PhysicsLab/
   - helpers de aleatoriedade (`randomInt`, `pick`, `shuffle`)
   - wrapper seguro para `localStorage`
   - `escapeHTML`
-- **Classes compartilhadas:** os simuladores de indução, campo de correntes, eletrostática e capacitores usam o mesmo layout (`sim-layout`, `sim-card`, `sim-input`, `sim-result`…).
+- **Classes compartilhadas:** os simuladores de eletrostática e capacitores usam o mesmo layout (`sim-layout`, `sim-card`, `sim-input`, `sim-result`…).
 - **Conteúdo separado da lógica:** os textos dos guias ficam em `js/data/guides.js` e o `classroom.js` só monta a interface.
 - **Padrão de arquivos:** `.editorconfig` e `.gitattributes` mantêm UTF-8, quebra de linha LF e indentação de 4 espaços.
 - **Persistência:** o histórico da calculadora (`physicslab.calc.history`) e as estatísticas dos exercícios (`physicslab.exercises.stats`) ficam salvos no `localStorage`.
