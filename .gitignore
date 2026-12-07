@@ -1,1 +1,4 @@
 .DS_Store
+
+# Configuração local do VS Code
+*.code-workspace
